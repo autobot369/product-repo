@@ -14,6 +14,8 @@ This document describes the agent roster, orchestration model, gate protocol, an
 | `AG-UX` | `ux-designer.md` | Arcee | Phase 02 — user journey mapping, inline UX into PRD | claude-sonnet-4-6 |
 | `AG-ARCH` | `architect.md` | Wheeljack | Phase 03 — data model, API contracts, ADRs, gate challenger | claude-sonnet-4-6 |
 | `AG-SM` | `sm.md` | Ironhide | Phase 04 — Gherkin story authoring, Jira push, Gherkin validation | claude-sonnet-4-6 |
+| `AG-DEV` | `dev.md` | Ratchet | Phase 04 — code-grounded Technical Notes and TDD (via GitHub token) | claude-sonnet-4-6 |
+| `AG-QA` | `qa.md` | Red Alert | Phase 04 — test plans, acceptance-criteria review, risk assessment | claude-sonnet-4-6 |
 
 ---
 

@@ -366,6 +366,25 @@ phases:
           + PRD section reference per requirement. Does not push to Jira yet.
           Signals story_intent_complete on finish.
 
+      - name: code_grounding
+        label: "Code Grounding — Ratchet"
+        agent: dev
+        optional: true            # skip cleanly when no GITHUB_TOKEN / code access
+        params:
+          reads:
+            - "tools/bmm/output/stories/story-intent.md"
+            - "tools/bmm/output/architecture-decisions.md"
+          guidelines: ".agent/mcp-guidelines.md"   # Rule 2 (ground) + Rule 5 (degrade)
+        output: "tools/bmm/output/stories/implementation-notes.md"
+        description: >
+          Optimus Prime loads Ratchet's agent file (.agent/agents/dev.md) and embodies him.
+          For each backend/technical story intent, Ratchet grounds the Technical Notes in
+          real code using the GITHUB_TOKEN (mcp-guidelines Rule 2): search the codebase,
+          fetch the actual class/method/endpoint signatures, and record verified contracts.
+          If code access is unavailable, he degrades per Rule 5 — Technical Notes become
+          proposals flagged "⚠️ UNVERIFIED" and the gap is recorded in the handoff.
+          Signals code_grounding_complete (or code_grounding_skipped) on finish.
+
       - name: gherkin_stories
         label: "Gherkin Stories + Jira — Ironhide"
         agent: sm
@@ -377,6 +396,7 @@ phases:
           single_epic: true
           reads:
             - "tools/bmm/output/stories/story-intent.md"
+            - "tools/bmm/output/stories/implementation-notes.md"   # code-grounded notes, if produced
             - "tools/bmm/output/prds/final-prd.md"
         output: "tools/bmm/output/stories/"
         description: >

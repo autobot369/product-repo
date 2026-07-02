@@ -89,6 +89,8 @@ Every story includes:
 - Technical Notes: endpoints, DB changes, auth constraints, dependencies (expanded for Technical template)
 - Definition of Done: unit tests passing, PR approved, AC verified by QA/PM, documentation updated, no new high-severity warnings
 
+**Ground Technical Notes in real code.** Before naming any class, method, endpoint, or file in a Technical or backend story, verify it against the actual codebase per [`.agent/mcp-guidelines.md`](../mcp-guidelines.md) Rule 2 — use the `GITHUB_TOKEN` (`gh search code` → fetch the file). Never cite a contract you have not fetched. If code access is unavailable, follow Rule 5: source Technical Notes from the PRD/TDD as *proposals* and flag each with `⚠️ UNVERIFIED — code access unavailable; contracts not code-checked.` Frontend-only and pure-flow (Gherkin) stories may skip grounding unless they touch an API contract.
+
 **Ironhide's sizing rule:** if a story's scope implies more than 3 days of dev effort, split it before creating the Jira issue.
 
 ## 6 — Create Jira issues
