@@ -197,7 +197,7 @@ Display:
 - **IF X (Exit):**
   - Display: "**Validation Report Saved:** {validationReportPath}"
   - Display: "**Summary:** {overall status} - {recommendation}"
-  - PRD Validation complete. Read fully and follow: `{project-root}/tools/bmm/core/tasks/help.md`
+  - PRD Validation complete. Type `/bmad-help` for suggested next steps.
 
 - **IF Any other:** Help user, then redisplay menu
 

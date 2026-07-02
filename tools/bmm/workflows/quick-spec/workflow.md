@@ -6,7 +6,6 @@ main_config: '{project-root}/tools/bmm/config.yaml'
 # Checkpoint handler paths
 advanced_elicitation: '{project-root}/tools/bmm/core/workflows/advanced-elicitation/workflow.xml'
 party_mode_exec: '{project-root}/tools/bmm/core/workflows/party-mode/workflow.md'
-quick_dev_workflow: '{project-root}/tools/bmm/workflows/quick-dev/workflow.md'
 ---
 
 # Quick-Spec Workflow

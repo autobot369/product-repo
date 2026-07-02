@@ -95,7 +95,7 @@ Present options [P] Publish to Confluence / [S] Skip and wait for user selection
 
 ### 4. Suggest Next Steps
 
-UX Design complete. Read fully and follow: `{project-root}/tools/bmm/core/tasks/help.md`
+UX Design complete. Type `/bmad-help` for suggested next steps.
 
 ### 5. Final Completion Confirmation
 

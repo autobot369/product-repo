@@ -311,7 +311,7 @@
   </step>
 
   <step n="6" goal="Update sprint status and finalize">
-    <invoke-task>Validate against checklist at {installed_path}/checklist.md using tools/bmm/core/tasks/validate-workflow.xml</invoke-task>
+    <action>Validate the story against the checklist at {installed_path}/checklist.md — confirm every item passes before finalizing; list any that fail.</action>
     <action>Save story document unconditionally</action>
 
     <!-- Update sprint status -->

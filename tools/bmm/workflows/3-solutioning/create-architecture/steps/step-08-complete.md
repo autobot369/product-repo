@@ -55,7 +55,7 @@ Present options [P] Confluence / [J] Jira Epics / [B] Both / [S] Skip and wait f
 
 ### 4. Next Steps Guidance
 
-Architecture complete. Read fully and follow: `{project-root}/tools/bmm/core/tasks/help.md`
+Architecture complete. Type `/bmad-help` for suggested next steps.
 
 Upon Completion of task output: offer to answer any questions about the Architecture Document.
 

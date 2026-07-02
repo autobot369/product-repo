@@ -141,7 +141,7 @@ Recap that the brief captures everything needed to guide subsequent product deve
 
 ### 5. Suggest next steps
 
-Product Brief complete. Read fully and follow: `{project-root}/tools/bmm/core/tasks/help.md`
+Product Brief complete. Type `/bmad-help` for suggested next steps.
 
 ---
 

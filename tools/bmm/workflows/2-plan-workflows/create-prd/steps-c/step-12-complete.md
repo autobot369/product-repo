@@ -101,7 +101,7 @@ Offer validation workflows to ensure PRD is ready for implementation:
 
 ### 4. Suggest Next Workflows
 
-PRD complete. Read fully and follow: `{project-root}/tools/bmm/core/tasks/help.md`
+PRD complete. Type `/bmad-help` for suggested next steps.
 
 ### 5. Final Completion Confirmation
 

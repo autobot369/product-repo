@@ -144,6 +144,6 @@ If all validations pass:
 
 When C is selected, the workflow is complete and the epics.md is ready for development.
 
-Epics and Stories complete. Read fully and follow: `{project-root}/tools/bmm/core/tasks/help.md`
+Epics and Stories complete. Type `/bmad-help` for suggested next steps.
 
 Upon Completion of task output: offer to answer any questions about the Epics and Stories.
