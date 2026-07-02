@@ -20,3 +20,10 @@ rich>=13.0.0
 click>=8.1.0
 questionary>=2.0.0
 ruamel.yaml>=0.18.0
+
+# --- docs site (MkDocs Material) ---
+# Pinned below MkDocs 2.0, which drops the plugin/theme system Material depends on.
+mkdocs>=1.6,<2.0
+mkdocs-material>=9.5
+mkdocs-awesome-pages-plugin>=2.9
+mkdocs-glightbox>=0.4

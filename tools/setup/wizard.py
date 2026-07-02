@@ -7,8 +7,9 @@ Steps:
   3  Jira              (project keys, default key)   → live validation
   4  Confluence        (space key, optional page IDs) → live validation
   5  Claude / BMM      (model, language, skill level)
-  6  Template review   (open ~/.claude/agents/*.md and ~/.claude/skills/*.md)
-  7  Migration         (optional confluence-migration run)
+  6  Template review   (open .claude/agents/*.md and .claude/skills/*.md)
+  7  Global install    (copy agents, skills, and BMM engine into ~/.claude/)
+  8  Migration         (optional confluence-migration run)
 
 run_reconfigure() presents a menu for partial re-runs of any step.
 """
@@ -129,7 +130,7 @@ def step_atlassian(defaults: dict[str, str] | None = None) -> dict[str, str]:
 
         if ok:
             _ok(f"Energon Levels: Optimal.  {msg}")
-            console.print("  [dim]Connection established. You're looking more optimized than a refreshed product vision, Shiv.[/dim]")
+            console.print("  [dim]Connection established. You're looking more optimized than a refreshed product vision, Commander.[/dim]")
             return {"base_url": base_url, "email": email, "token": token}
         else:
             _fail(f"Jira is acting like a Decepticon again. {msg}")

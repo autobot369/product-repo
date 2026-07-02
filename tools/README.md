@@ -26,7 +26,7 @@ Credentials are never stored in config — load them from `.env` at repo root (`
 |-----|-----------------|
 | `atlassian.base_url` | Atlassian Cloud instance URL |
 | `output.*` | Canonical doc directory paths |
-| `jira.projects` | Project key map (isd, auto, oip, mobile, qa) |
+| `jira.projects` | Project key map (e.g. squad1, squad2) |
 | `confluence.spaces` | Spaces used by confluence-migration |
 | `confluence.pages` | Well-known Confluence page IDs |
 | `confluence_migration.*` | Cache dir, stage gate behaviour |

@@ -1,5 +1,5 @@
 ---
-name: "ux designer"
+name: "ux-designer"
 description: "User journey mapping and inline UX for PRD Functional Requirements — mobile-first, commerce-domain specialist. Use during Phase 02 alongside /create-prd."
 pipeline_phase: "02"
 pipeline_role: "ux_inline"
