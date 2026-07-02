@@ -1,0 +1,26 @@
+# Cursor rules — PM-OS
+
+This workspace keeps its tool-neutral agent configuration in `.agent/`. Cursor
+should treat that directory as the source of truth.
+
+**Read `.agent/agent.md` first** — it is the repository system prompt (project
+overview, structure, the two-source knowledge contract, agent roster, and the BMM
+workflow engine). Everything below is a pointer into `.agent/`.
+
+- System prompt / repo context → `.agent/agent.md`
+- When to query Jira/Confluence or explore code on GitHub vs read local files →
+  `.agent/mcp-guidelines.md`
+- Role personas (Optimus Prime = pm, Bumblebee = analyst, Wheeljack = architect,
+  Arcee = ux-designer, Ironhide = sm, Ratchet = dev, Red Alert = qa) →
+  `.agent/agents/*.md`
+- Task playbooks (create-prd, user-stories, ux-journeys, market-research, …) →
+  `.agent/skills/*.md`
+- User archetypes for design/research → `.agent/personas/`
+
+Grounding rules that apply to every action in this repo:
+
+- `docs/` is curated **memory** — read it for product knowledge. It is not a live
+  mirror; fetch live ticket/spec state from Atlassian via MCP on demand.
+- Never invent code contracts, ticket states, or page content. Query the real
+  source, or flag the output as `⚠️ UNVERIFIED` (see `.agent/mcp-guidelines.md` Rule 5).
+- Generated artifacts belong in `tools/bmm/output/` (gitignored) until reviewed.

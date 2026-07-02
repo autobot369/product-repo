@@ -31,7 +31,7 @@ Optimus Prime (AG-PM) is the **pipeline orchestrator**. When the user selects `[
 
 **Entry point:**
 ```
-Use @.claude/agents/pm.md → [RW] Run PM Execution Workflow
+Use @.agent/agents/pm.md → [RW] Run PM Execution Workflow
 ```
 
 ---
@@ -151,12 +151,12 @@ Generated artifacts land in `tools/bmm/output/` (gitignored) and are committed t
 
 ```
 # Full pipeline (recommended)
-Use @.claude/agents/pm.md → [RW] Run PM Execution Workflow
+Use @.agent/agents/pm.md → [RW] Run PM Execution Workflow
 
 # Standalone agent
-Use @.claude/agents/pm.md — create a PRD for [feature]
-Use @.claude/agents/analyst.md — run market research on [topic]
-Use @.claude/agents/architect.md — review architecture for [system]
+Use @.agent/agents/pm.md — create a PRD for [feature]
+Use @.agent/agents/analyst.md — run market research on [topic]
+Use @.agent/agents/architect.md — review architecture for [system]
 
 # Standalone skill
 /create-product-brief   Initiative: Mobile Checkout  Idea: reduce drop-off at payment
@@ -166,7 +166,7 @@ Use @.claude/agents/architect.md — review architecture for [system]
 
 ## See also
 
-- [.claude/skills/README.md](../skills/README.md) — full skill registry and capability matrix
+- [.agent/skills/README.md](../skills/README.md) — full skill registry and capability matrix
 - [tools/bmm/workflows/pm-execution.yaml](../../tools/bmm/workflows/pm-execution.yaml) — full pipeline definition with gates and output contracts
 - [tools/bmm/data/handoff-template.md](../../tools/bmm/data/handoff-template.md) — phase handoff contract template
 - [tools/bmm/config.yaml](../../tools/bmm/config.yaml) — model, language, and path configuration

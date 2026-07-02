@@ -1,6 +1,6 @@
 # Agent / Persona / Skill Builder
 
-Interactive CLI that generates token-optimized `.claude/agents/`, `.claude/personas/`, and `.claude/skills/` markdown files for product team use.
+Interactive CLI that generates token-optimized `.agent/agents/`, `.agent/personas/`, and `.agent/skills/` markdown files for product team use.
 
 ---
 
@@ -17,7 +17,7 @@ python builder.py --type agent
 python builder.py --type persona
 python builder.py --type skill
 
-# Write directly to .claude/ instead of printing to stdout
+# Write directly to .agent/ instead of printing to stdout
 python builder.py --type agent --write
 ```
 
@@ -29,9 +29,9 @@ No dependencies beyond Python 3.10+ standard library.
 
 | Type | Output location | Purpose |
 |------|----------------|---------|
-| `agent` | `.claude/agents/<name>.md` | Role persona — shapes how Claude behaves in a session |
-| `persona` | `.claude/personas/<group>/<name>.md` | User archetype — reference profile for journey mapping and story design |
-| `skill` | `.claude/skills/<name>.md` | Task playbook — defines what Claude executes when a slash command is invoked |
+| `agent` | `.agent/agents/<name>.md` | Role persona — shapes how Claude behaves in a session |
+| `persona` | `.agent/personas/<group>/<name>.md` | User archetype — reference profile for journey mapping and story design |
+| `skill` | `.agent/skills/<name>.md` | Task playbook — defines what Claude executes when a slash command is invoked |
 
 ---
 
@@ -106,13 +106,13 @@ After generating, commit the file to the appropriate directory:
 
 ```bash
 # Agent
-cp generated-agent.md ../../.claude/agents/<name>.md
+cp generated-agent.md ../../.agent/agents/<name>.md
 
 # Persona
-cp generated-persona.md ../../.claude/personas/<group>/<name>.md
+cp generated-persona.md ../../.agent/personas/<group>/<name>.md
 
 # Skill
-cp generated-skill.md ../../.claude/skills/<name>.md
+cp generated-skill.md ../../.agent/skills/<name>.md
 ```
 
-Then update `.claude/agents/README.md`, `.claude/skills/README.md`, or `.claude/personas/README.md` to add the new entry to the table.
+Then update `.agent/agents/README.md`, `.agent/skills/README.md`, or `.agent/personas/README.md` to add the new entry to the table.

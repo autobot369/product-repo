@@ -18,13 +18,13 @@ description: >
 # skills wrap them with output contracts, handoff writes, and gate awareness.
 
 skills:
-  create-product-brief: ".claude/skills/create-product-brief.md"
-  market-research:       ".claude/skills/market-research.md"
-  create-prd:            ".claude/skills/create-prd.md"
-  ux-journeys:           ".claude/skills/ux-journeys.md"
-  create-architecture:   ".claude/skills/create-architecture.md"
-  confluence-user-stories: ".claude/skills/confluence-user-stories.md"
-  user-stories:          ".claude/skills/user-stories.md"
+  create-product-brief: ".agent/skills/create-product-brief.md"
+  market-research:       ".agent/skills/market-research.md"
+  create-prd:            ".agent/skills/create-prd.md"
+  ux-journeys:           ".agent/skills/ux-journeys.md"
+  create-architecture:   ".agent/skills/create-architecture.md"
+  confluence-user-stories: ".agent/skills/confluence-user-stories.md"
+  user-stories:          ".agent/skills/user-stories.md"
 
 # ── Output contract registry ────────────────────────────────────────────────────
 # Each phase must satisfy its output contract before its gate runs.
@@ -88,18 +88,18 @@ phases:
       - name: market_research
         label: "Market Research — Bumblebee"
         agent: analyst
-        skill: ".claude/skills/market-research.md"
+        skill: ".agent/skills/market-research.md"
         bmm_workflow: "~/.claude/bmm/workflows/1-analysis/research/workflow-market-research.md"
         output: "tools/bmm/output/research/research-findings.md"
         description: >
-          Optimus Prime loads Bumblebee's agent file (.claude/agents/analyst.md) and embodies her
+          Optimus Prime loads Bumblebee's agent file (.agent/agents/analyst.md) and embodies her
           persona. Runs /market-research skill. Output: research-findings.md.
           On completion, signals research_complete in handoff file.
 
       - name: product_brief
         label: "Product Brief — Optimus Prime"
         agent: pm
-        skill: ".claude/skills/create-product-brief.md"
+        skill: ".agent/skills/create-product-brief.md"
         bmm_workflow: "~/.claude/bmm/workflows/1-analysis/create-product-brief/workflow.md"
         params:
           skip_if_exists: true
@@ -172,7 +172,7 @@ phases:
       - name: prd_authoring
         label: "PRD Authoring — Optimus Prime"
         agent: pm
-        skill: ".claude/skills/create-prd.md"
+        skill: ".agent/skills/create-prd.md"
         bmm_workflow: "~/.claude/bmm/workflows/2-plan-workflows/create-prd/workflow-create-prd.md"
         params:
           include_nfr: true
@@ -190,7 +190,7 @@ phases:
       - name: ux_journeys_inline
         label: "UX Journeys Inline — Arcee"
         agent: ux-designer
-        skill: ".claude/skills/ux-journeys.md"
+        skill: ".agent/skills/ux-journeys.md"
         bmm_workflow: "~/.claude/bmm/workflows/2-plan-workflows/create-ux-design/workflow.md"
         params:
           output_mode: inline
@@ -201,7 +201,7 @@ phases:
             - "tools/bmm/output/research/research-findings.md"
             - "docs/user-journeys/"
         description: >
-          Optimus Prime loads Arcee's agent file (.claude/agents/ux-designer.md) and embodies her.
+          Optimus Prime loads Arcee's agent file (.agent/agents/ux-designer.md) and embodies her.
           Runs /ux-journeys skill. Appends journey maps to the PRD's Functional Requirements
           section. Does not overwrite Optimus Prime's content. Signals ux_journeys_complete on finish.
 
@@ -271,13 +271,13 @@ phases:
         action: read_handoff
         file: "tools/bmm/output/handoff-02.md"
         description: >
-          Optimus Prime loads Wheeljack's agent file (.claude/agents/architect.md) and embodies him.
+          Optimus Prime loads Wheeljack's agent file (.agent/agents/architect.md) and embodies him.
           Wheeljack reads handoff-02.md completely before touching the PRD.
 
       - name: arch_alignment
         label: "Architecture Alignment — Wheeljack"
         agent: architect
-        skill: ".claude/skills/create-architecture.md"
+        skill: ".agent/skills/create-architecture.md"
         bmm_workflow: "~/.claude/bmm/workflows/3-solutioning/create-architecture/workflow.md"
         params:
           scope: data-model-and-apis-only
@@ -353,7 +353,7 @@ phases:
       - name: story_intent
         label: "Story Intent — Optimus Prime"
         agent: pm
-        skill: ".claude/skills/confluence-user-stories.md"
+        skill: ".agent/skills/confluence-user-stories.md"
         params:
           mode: intent_only       # produce story intent + AC — not full Jira push
           reads:
@@ -369,7 +369,7 @@ phases:
       - name: gherkin_stories
         label: "Gherkin Stories + Jira — Ironhide"
         agent: sm
-        skill: ".claude/skills/user-stories.md"
+        skill: ".agent/skills/user-stories.md"
         bmm_workflow: "~/.claude/bmm/workflows/4-implementation/create-story/workflow.yaml"
         params:
           format: gherkin
@@ -380,7 +380,7 @@ phases:
             - "tools/bmm/output/prds/final-prd.md"
         output: "tools/bmm/output/stories/"
         description: >
-          Optimus Prime loads Ironhide's agent file (.claude/agents/sm.md) and embodies him.
+          Optimus Prime loads Ironhide's agent file (.agent/agents/sm.md) and embodies him.
           Ironhide runs /user-stories skill. Consumes Optimus Prime's story-intent.md —
           converts each intent into full Gherkin format, resolves Jira epic,
           checks for duplicates, and pushes stories to Jira.

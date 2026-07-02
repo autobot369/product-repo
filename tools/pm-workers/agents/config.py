@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 
 REPO_ROOT     = Path(__file__).parents[3]
 GLOBAL_CONFIG = REPO_ROOT / "tools" / "config.yml"
-SKILLS_DIR    = REPO_ROOT / ".claude" / "skills"
+SKILLS_DIR    = REPO_ROOT / ".agent" / "skills"
 
 load_dotenv(REPO_ROOT / ".env")
 
@@ -58,7 +58,7 @@ def load_config() -> dict:
 
 
 def load_skill(name: str) -> str:
-    """Read a skill markdown file from .claude/skills/."""
+    """Read a skill markdown file from .agent/skills/."""
     # normalise: create-prd → create-prd.md, omni-monitor → omni-researcher.md
     aliases = {"omni-monitor": "omni-researcher"}
     resolved = aliases.get(name, name)

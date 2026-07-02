@@ -23,7 +23,8 @@ A structured workspace for product teams — documentation, user journeys, PRDs,
 │   ├── jira-monitor/      # Sprint, release, demand, and pipeline reporting
 │   └── pm-workers/        # Claude-powered agents for PRD creation and research
 │
-├── .claude/               # Claude context — agents, skills, and global-CLAUDE.md template
+├── .agent/               # Tool-neutral AI config — agent.md, mcp-guidelines, agents, skills, personas
+├── .cursor/              # Cursor rules (.cursorrules) mirroring .agent/agent.md
 ├── tests/                 # Tests for tooling and automation
 ├── setup.sh               # One-command workspace bootstrapper
 ├── requirements.txt       # Consolidated Python dependencies
@@ -63,7 +64,7 @@ The wizard walks you through 8 guided steps:
 | 3 — Jira | Registers your project keys and validates each one against the API |
 | 4 — Confluence | Maps your space key and optional parent page IDs for PRDs, research, and reports |
 | 5 — Claude / BMM | Selects your primary Claude model, language, and skill level |
-| 6 — Agent Templates | Opens each `.claude/agents/` persona and `.claude/skills/` file for you to personalise |
+| 6 — Agent Templates | Opens each `.agent/agents/` persona and `.agent/skills/` file for you to personalise |
 | 7 — Global Claude Install | Copies agents, skills, and the BMM engine into `~/.claude/` so they load in every repo |
 | 8 — Migration *(optional)* | Imports your existing Confluence space into `docs/` as versioned Markdown |
 
@@ -81,7 +82,7 @@ If you prefer to configure by hand, all non-secret settings live in `tools/confi
 
 ### AI agents and skills
 
-Agent personas live in `.claude/agents/`, slash-command skills in `.claude/skills/`, and the BMM workflow engine in `tools/bmm/`. Step 7 of the setup wizard installs all three into `~/.claude/` globally so they load automatically in every repo you work from — not just this one. To reinstall or update the global tools after pulling changes, run:
+Agent personas live in `.agent/agents/`, slash-command skills in `.agent/skills/`, and the BMM workflow engine in `tools/bmm/`. Step 7 of the setup wizard installs all three into `~/.claude/` globally so they load automatically in every repo you work from — not just this one. To reinstall or update the global tools after pulling changes, run:
 
 ```bash
 python -m tools.setup reconfigure   # → "Install global Claude tools"

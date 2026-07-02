@@ -1,7 +1,7 @@
 # User Personas
 > **Status:** Active | **Last Updated:** 2026-03-27
 
-Master registry of all user persona files. Each persona lives at `.claude/personas/<group>/<slug>.md`. Add a row to the relevant segment table and update Behavioral Patterns and Trigger Phrases whenever a new persona is created.
+Master registry of all user persona files. Each persona lives at `.agent/personas/<group>/<slug>.md`. Add a row to the relevant segment table and update Behavioral Patterns and Trigger Phrases whenever a new persona is created.
 
 ---
 
@@ -42,7 +42,7 @@ Master registry of all user persona files. Each persona lives at `.claude/person
 ## How to add a persona
 
 1. Generate with `python tools/agent-persona-skill-builder/builder.py --type persona`
-2. Save to `.claude/personas/<group>/<slug>.md`
+2. Save to `.agent/personas/<group>/<slug>.md`
 3. Add a row to the relevant segment table above
 4. Add one behavioral pattern bullet and 2–3 trigger phrases to that segment's sections
 

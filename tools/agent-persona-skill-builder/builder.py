@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
 Agent / Persona / Skill Builder
-Generates token-optimized .claude/ markdown files for product team use.
+Generates token-optimized .agent/ markdown files for product team use.
 
 Usage:
     python builder.py                    # fully interactive
     python builder.py --type agent       # skip type prompt
-    python builder.py --type skill --write  # write directly to .claude/
+    python builder.py --type skill --write  # write directly to .agent/
 """
 
 import argparse
@@ -23,7 +23,7 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).parent
 REPO_ROOT = SCRIPT_DIR.parent.parent
 TEMPLATES_DIR = SCRIPT_DIR / "templates"
-CLAUDE_DIR = REPO_ROOT / ".claude"
+CLAUDE_DIR = REPO_ROOT / ".agent"
 
 OUTPUT_DIRS = {
     "agent":   CLAUDE_DIR / "agents",
@@ -305,7 +305,7 @@ group: "{group}"
 ## Usage
 
 ```
-Use @.claude/personas/{group}/{name}.md — {usage_ex}
+Use @.agent/personas/{group}/{name}.md — {usage_ex}
 ```
 """
     return f"{group}/{name}.md", content
@@ -385,16 +385,16 @@ description: {description}
 # ---------------------------------------------------------------------------
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate token-optimized .claude/ files")
+    parser = argparse.ArgumentParser(description="Generate token-optimized .agent/ files")
     parser.add_argument("--type",  choices=["agent", "persona", "skill"],
                         help="Type of artifact to build")
     parser.add_argument("--write", action="store_true",
-                        help="Write output to .claude/ instead of printing")
+                        help="Write output to .agent/ instead of printing")
     args = parser.parse_args()
 
     print("\n╔══════════════════════════════════════════╗")
     print("║   Agent / Persona / Skill Builder        ║")
-    print("║   Token-optimized .claude/ generator     ║")
+    print("║   Token-optimized .agent/ generator     ║")
     print("╚══════════════════════════════════════════╝\n")
 
     artifact_type = args.type
@@ -429,12 +429,12 @@ def main():
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(content)
         print(f"\n  ✓ Written to {out_path.relative_to(REPO_ROOT)}")
-        print(f"  → Update .claude/{artifact_type}s/README.md to add the new entry to the table.")
+        print(f"  → Update .agent/{artifact_type}s/README.md to add the new entry to the table.")
     else:
         out_name = f"generated-{artifact_type}-{Path(filename).stem}.md"
         Path(out_name).write_text(content)
         print(f"\n  ✓ Saved to {SCRIPT_DIR / out_name}")
-        print(f"  → Review, then copy to .claude/{artifact_type}s/{filename}")
+        print(f"  → Review, then copy to .agent/{artifact_type}s/{filename}")
         print(f"  → Or re-run with --write to place it directly.")
 
 

@@ -7,7 +7,7 @@ Steps:
   3  Jira              (project keys, default key)   → live validation
   4  Confluence        (space key, optional page IDs) → live validation
   5  Claude / BMM      (model, language, skill level)
-  6  Template review   (open .claude/agents/*.md and .claude/skills/*.md)
+  6  Template review   (open .agent/agents/*.md and .agent/skills/*.md)
   7  Global install    (copy agents, skills, and BMM engine into ~/.claude/)
   8  Migration         (optional confluence-migration run)
 
@@ -49,8 +49,8 @@ CLAUDE_MODELS = [
 SKILL_LEVELS = ["beginner", "intermediate", "expert"]
 
 _GLOBAL_CLAUDE = pathlib.Path.home() / ".claude"
-AGENT_FILES = sorted((REPO_ROOT / ".claude" / "agents").glob("*.md"))
-SKILL_FILES = sorted((REPO_ROOT / ".claude" / "skills").glob("*.md"))
+AGENT_FILES = sorted((REPO_ROOT / ".agent" / "agents").glob("*.md"))
+SKILL_FILES = sorted((REPO_ROOT / ".agent" / "skills").glob("*.md"))
 
 
 # ── helpers ─────────────────────────────────────────────────────────────────────
@@ -318,11 +318,11 @@ def step_templates() -> None:
         reviewable.append(("skill", path))
 
     if AGENT_FILES:
-        console.print("  [bold]Agent personas[/bold] (.claude/agents/):")
+        console.print("  [bold]Agent personas[/bold] (.agent/agents/):")
         for path in AGENT_FILES:
             console.print(f"    [cyan]{path.name}[/cyan]")
     if SKILL_FILES:
-        console.print("  [bold]Skill playbooks[/bold] (.claude/skills/):")
+        console.print("  [bold]Skill playbooks[/bold] (.agent/skills/):")
         for path in SKILL_FILES:
             console.print(f"    [cyan]{path.name}[/cyan]")
 
@@ -343,8 +343,8 @@ def step_templates() -> None:
     if "Skip" in scope:
         console.print()
         _info("You can review them later:")
-        _info("  .claude/agents/   — agent persona files")
-        _info("  .claude/skills/   — skill playbook files")
+        _info("  .agent/agents/   — agent persona files")
+        _info("  .agent/skills/   — skill playbook files")
         return
 
     files_to_open: list[pathlib.Path] = []
@@ -433,7 +433,7 @@ def step_install_global() -> None:
     errors: list[str] = []
 
     # Agents
-    src_agents = REPO_ROOT / ".claude" / "agents"
+    src_agents = REPO_ROOT / ".agent" / "agents"
     dst_agents = global_claude / "agents"
     dst_agents.mkdir(exist_ok=True)
     for f in src_agents.glob("*.md"):
@@ -444,7 +444,7 @@ def step_install_global() -> None:
     _ok(f"Agents → {dst_agents}")
 
     # Skills
-    src_skills = REPO_ROOT / ".claude" / "skills"
+    src_skills = REPO_ROOT / ".agent" / "skills"
     dst_skills = global_claude / "skills"
     dst_skills.mkdir(exist_ok=True)
     for f in src_skills.glob("*.md"):
@@ -471,7 +471,7 @@ def step_install_global() -> None:
     _ok(f"BMM engine → {dst_bmm}")
 
     # Global CLAUDE.md
-    src_global_md = REPO_ROOT / ".claude" / "global-CLAUDE.md"
+    src_global_md = REPO_ROOT / ".agent" / "global-CLAUDE.md"
     dst_global_md = global_claude / "CLAUDE.md"
     if src_global_md.exists():
         try:

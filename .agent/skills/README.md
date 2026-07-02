@@ -44,7 +44,7 @@ Phase 04 — One-Shot Backlog
 
 Run the full pipeline with one command:
 ```
-Use @.claude/agents/pm.md → [RW] Run PM Execution Workflow
+Use @.agent/agents/pm.md → [RW] Run PM Execution Workflow
 ```
 
 ---
@@ -144,11 +144,11 @@ dependencies:    # external services called
 2. Fill in all frontmatter fields including `bmm_phase` and `output_contract`
 3. Add the skill to the registry table in this README
 4. Add it to the `skills:` block in `tools/bmm/workflows/pm-execution.yaml` if it belongs to the pipeline
-5. Add it to the `Team Skills` table in `.claude/agents/README.md`
+5. Add it to the `Team Skills` table in `.agent/agents/README.md`
 
 ## See also
 
-- [.claude/agents/README.md](../agents/README.md) — agent registry, handover chain, interaction model
+- [.agent/agents/README.md](../agents/README.md) — agent registry, handover chain, interaction model
 - [tools/bmm/workflows/pm-execution.yaml](../../tools/bmm/workflows/pm-execution.yaml) — full pipeline definition
 - [tools/bmm/data/handoff-template.md](../../tools/bmm/data/handoff-template.md) — phase handoff contract template
 - [tools/pm-workers/README.md](../../tools/pm-workers/README.md) — CLI runner for programmatic skill execution

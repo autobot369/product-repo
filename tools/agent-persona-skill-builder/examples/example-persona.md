@@ -53,7 +53,7 @@ Jordan places 8–12 orders per month across 3–4 platforms and has developed a
 ## Usage
 
 ```
-Use @.claude/personas/shoppers/power-buyer.md — review this cart and checkout flow from Jordan's perspective and identify where she would abandon.
+Use @.agent/personas/shoppers/power-buyer.md — review this cart and checkout flow from Jordan's perspective and identify where she would abandon.
 ```
 
 For synthetic testing: ask Claude to roleplay as Jordan and respond to onboarding or checkout prompts. Use her trigger phrases as starting inputs. Flag any response that requires re-entry of saved data or introduces an unexpected redirect.

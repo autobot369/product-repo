@@ -11,12 +11,14 @@ Agents, skills, and the BMM workflow engine are installed globally at `~/.claude
 ```
 ~/.claude/
 ├── CLAUDE.md           ← this file (loaded in every repo)
-├── agents/             ← 5 role personas, loaded globally
+├── agents/             ← 7 role personas, loaded globally
 │   ├── pm.md           ← Optimus Prime — pipeline orchestrator
 │   ├── analyst.md      ← Bumblebee — market research
 │   ├── architect.md    ← Wheeljack — architecture + ADRs
 │   ├── ux-designer.md  ← Arcee — UX journey mapping
-│   └── sm.md           ← Ironhide — Gherkin stories + Jira
+│   ├── sm.md           ← Ironhide — Gherkin stories + Jira
+│   ├── dev.md          ← Ratchet — implementation notes + TDD
+│   └── qa.md           ← Red Alert — test plans + AC review
 ├── skills/             ← 7 slash-command playbooks, loaded globally
 │   ├── create-product-brief.md
 │   ├── market-research.md

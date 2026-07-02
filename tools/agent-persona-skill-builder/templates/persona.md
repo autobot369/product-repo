@@ -117,7 +117,7 @@ group: "{group-folder}"                 # e.g. shoppers, store-staff, ops-users,
   For synthetic testing: describe what scenario to run.
 -->
 ```
-Use @.claude/personas/{group}/{slug}.md — {one-line task description}
+Use @.agent/personas/{group}/{slug}.md — {one-line task description}
 ```
 
 <!--
