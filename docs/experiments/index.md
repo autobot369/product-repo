@@ -1,7 +1,11 @@
 # Experiments
 
-A/B tests, feature experiments, and pilot definitions across in-store digital and other product areas.
+A/B tests, feature experiments, and pilot definitions.
 
-## Spaces
+## How to use this section
 
-- [In-Store Digital (ISD)](ISD/index.md) — 1 experiment
+- One file per experiment, named `YYYY-experiment-name.md`.
+- State the hypothesis, the metric, the variants, and the decision rule up front.
+- Tag experiments so related PRDs, specs, and journeys cross-link automatically.
+
+No experiments documented yet.

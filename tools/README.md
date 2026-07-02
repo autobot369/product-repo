@@ -11,6 +11,7 @@ Credentials are never stored in config — load them from `.env` at repo root (`
 | Tool | What it does |
 |------|-------------|
 | [bmm/](bmm/README.md) | PM workflow engine — runs concept → research → PRD → epics → stories via AI agents |
+| [memory-sync/](memory-sync/README.md) | Keeps journey "memory" (`docs/user-journeys/`) in step with live Jira/Confluence |
 | [confluence-migration/](confluence-migration/README.md) | Migrates Confluence spaces into `docs/` as clean Markdown |
 | [jira-monitor/](jira-monitor/) | Automated sprint, release, demand, and feature pipeline reporting |
 | [pm-workers/](pm-workers/README.md) | Claude-powered PM agents for PRD creation, story generation, and market research |

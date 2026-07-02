@@ -19,6 +19,7 @@ A structured workspace for product teams — documentation, user journeys, PRDs,
 │   ├── config.yml         # Shared non-secret configuration for all tools
 │   ├── setup/             # PM OS Wizard — interactive workspace setup CLI
 │   ├── bmm/               # PM workflow engine (concept → PRD → epics → stories)
+│   ├── memory-sync/       # Keeps docs/ journey memory in step with Jira/Confluence
 │   ├── confluence-migration/  # Migrates Confluence spaces into docs/ as Markdown
 │   ├── jira-monitor/      # Sprint, release, demand, and pipeline reporting
 │   └── pm-workers/        # Claude-powered agents for PRD creation and research

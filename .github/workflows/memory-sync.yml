@@ -1,0 +1,57 @@
+name: memory-sync
+
+# Keeps the journey "memory" (docs/user-journeys/) in step with live Jira/Confluence.
+# Runs the no-LLM drift detector and opens a PR with the report when journeys drift.
+#
+# Disabled-by-default: only `workflow_dispatch` (manual) is active. To make memory
+# "live", uncomment the schedule below and add the repo secrets listed in
+# tools/memory-sync/README.md (ATLASSIAN_EMAIL, ATLASSIAN_API_TOKEN).
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "incremental (since last sync) or full"
+        type: choice
+        options: [incremental, full]
+        default: incremental
+  # schedule:
+  #   - cron: "0 2 * * 1"   # Mondays 02:00 UTC — uncomment to enable live memory
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  memory-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests python-dotenv pyyaml
+
+      - name: Detect memory drift
+        env:
+          ATLASSIAN_EMAIL: ${{ secrets.ATLASSIAN_EMAIL }}
+          ATLASSIAN_API_TOKEN: ${{ secrets.ATLASSIAN_API_TOKEN }}
+        run: |
+          FLAG=""
+          if [ "${{ github.event.inputs.mode }}" = "full" ]; then FLAG="--full"; fi
+          python tools/memory-sync/detect_drift.py $FLAG --save
+
+      - name: Open PR if memory drifted
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: memory-sync/drift-report
+          title: "memory-sync: journeys need a refresh"
+          body-path: tools/memory-sync/SYNC_REPORT.md
+          commit-message: "chore(memory-sync): update sync state"
+          add-paths: |
+            tools/memory-sync/.sync_state.json
