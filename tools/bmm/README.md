@@ -18,7 +18,17 @@ The agent loads `tools/bmm/config.yaml` on activation, greets you by name, and p
 
 ## Configuration
 
-**File:** [config.yaml](config.yaml) — the only BMM file that lives in this repo.
+Two committed config files live in this repo:
+
+- [config.yaml](config.yaml) — engine settings (below).
+- [config-boards.yaml](config-boards.yaml) — the **project → board → space mapping**:
+  the single source of truth agents load before any Jira/Confluence action to
+  resolve the right project key, board ID, and target space/page (each with a
+  one-line summary so agents can pick the right target). The setup wizard generates
+  it from your Jira/Confluence inputs; edit it when a project, board, or space is
+  onboarded. See [.agent/mcp-guidelines.md](../../.agent/mcp-guidelines.md) Rules 3–4.
+
+**File:** [config.yaml](config.yaml) — engine settings.
 
 | Field | Purpose |
 |-------|---------|

@@ -67,6 +67,14 @@ agent — and any AI tool — can verify contracts directly.
 
 ## Rule 3 — When to call `mcp__atlassian__jira_*`
 
+### First: resolve the target from the board/space map
+
+Before any Jira action, load **`tools/bmm/config-boards.yaml`** — the single source
+of truth for project → board → space mapping. Use it to resolve the Jira project
+key and **board ID** (needed to resolve sprints and push stories) and to pick the
+right project for an initiative from each project's `summary`. Never guess a board
+ID or invent a project key; if the mapping is missing an entry, ask the user.
+
 ### Always call before creating or linking stories
 
 - **Duplicate check** — search the target project + epic for existing stories first.
@@ -89,6 +97,12 @@ agent — and any AI tool — can verify contracts directly.
 ---
 
 ## Rule 4 — When to call `mcp__atlassian__confluence_*`
+
+### First: resolve the target space/page from the map
+
+Before publishing, load **`tools/bmm/config-boards.yaml`** and resolve the target
+Confluence space + `prd_parent_page_id` from `confluence_spaces` (each space's
+`summary` says what belongs there). Publish under the mapped parent page.
 
 ### Call when you need the live version of a document
 

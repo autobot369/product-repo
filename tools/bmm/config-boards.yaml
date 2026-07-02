@@ -1,0 +1,73 @@
+# BMM Board & Space Mapping — single source of truth
+#
+# All agents load this file BEFORE any Jira story creation or Confluence publish,
+# so they resolve the right project key, board ID, and target space/page instead
+# of guessing. The setup wizard generates it (Steps 3–4); edit it by hand when a
+# new project, board, or space is onboarded.
+#
+# HOW AGENTS USE THIS (see .agent/mcp-guidelines.md Rules 3–4):
+#   1. Load this file at the start of any Jira/Confluence action.
+#   2. Resolve the Jira project key + board ID from `jira_projects`.
+#   3. Resolve the Confluence space + parent page ID from `confluence_spaces`.
+#   4. For epic lookup, follow `epic_resolution` before proposing a new epic.
+#
+# The values below are generic placeholders — replace them with your own.
+
+# ─────────────────────────────────────────────────────────────────────────────
+# EPIC RESOLUTION — always search here before proposing a new epic
+# ─────────────────────────────────────────────────────────────────────────────
+epic_resolution:
+  source_project: PROJ1                 # project where cross-cutting epics live
+  search_before_creating: true          # MANDATORY: search before proposing a new epic
+  jql_template: >
+    project = PROJ1 AND issuetype = Epic AND summary ~ "{initiative_keywords}"
+    ORDER BY created DESC
+  fallback: propose_new_epic            # only if no match found after searching
+  note: >
+    Use the initiative name / feature keywords / PRD title as {initiative_keywords}.
+    If multiple candidates match, present them to the PM — do not auto-pick.
+
+# ─────────────────────────────────────────────────────────────────────────────
+# JIRA PROJECT → BOARD MAPPING
+# One entry per Jira project. `boards` lists the project's boards (mark one
+# default: true). `summary` tells an agent what the project is for so it can pick
+# the right target for an initiative.
+# ─────────────────────────────────────────────────────────────────────────────
+jira_projects:
+  PROJ1:
+    name: "Primary product project"
+    summary: "What this project covers — e.g. core web/app product work and cross-team epics."
+    confluence_space: TEAM
+    issue_types: [Epic, Story, Task, Bug]
+    boards:
+      - id: 1
+        name: "PROJ1 Sprint Board"
+        type: scrum
+        default: true
+
+  PROJ2:
+    name: "Secondary project"
+    summary: "What this project covers — e.g. backend/API or a second squad's work."
+    confluence_space: TEAM
+    issue_types: [Story, Task, Bug]
+    boards:
+      - id: 2
+        name: "PROJ2 Sprint Board"
+        type: scrum
+        default: true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CONFLUENCE SPACE → PARENT PAGE MAPPING
+# Where PRDs / reports get published, and what each space is for.
+# ─────────────────────────────────────────────────────────────────────────────
+confluence_spaces:
+  TEAM:
+    space_key: TEAM
+    space_name: "Product Team"
+    summary: "What lives in this space — e.g. PRDs, specs, research, and sprint reports."
+    jira_projects: [PROJ1, PROJ2]
+    prd_parent_page_id: ""              # parent page for new PRDs (blank = space root)
+    prd_parent_page_title: ""
+    notes: >
+      Publish PRDs as children of the parent page above. Leave page IDs blank to
+      publish at the space root; fill them in to nest under a roadmap/index page.

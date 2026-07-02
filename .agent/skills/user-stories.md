@@ -53,9 +53,13 @@ Board ID: 7      (optional — assigns stories to next upcoming sprint)
 
 ## 2 — Resolve sprint
 
+Determine the board ID: use the `Board ID` input if given; otherwise load
+`tools/bmm/config-boards.yaml` and read the default board for the target Jira
+project (`jira_projects.<KEY>.boards[].id` where `default: true`).
+
 Call `get_jira_sprints(board_id)` — pick the earliest sprint with `state = "future"`; fall back to `state = "active"` if none exists — store the sprint ID for Step 7.
 
-Skip this step if no Board ID was provided.
+Skip this step only if no Board ID was provided **and** the project has no board in `config-boards.yaml`.
 
 ## 3 — Gather additional Confluence context
 

@@ -188,7 +188,32 @@ def step_jira(atlassian: dict[str, str]) -> dict[str, Any]:
             choices=valid_keys,
         )
 
-    return {"project_keys": valid_keys, "default_jira_project": default_key}
+    # Per-project board ID + one-line summary → config-boards.yaml (the mapping
+    # agents load to resolve where to push stories and what each project is for).
+    console.print()
+    _info("For each project: the board ID (needed to push stories to a sprint) and a")
+    _info("one-line summary (helps agents pick the right project for an initiative).")
+    _info("Find a board ID in its board URL: .../boards/<BOARD_ID>. Leave blank to skip.")
+    projects_meta: list[dict] = []
+    for key in valid_keys:
+        console.print()
+        board_id = _prompt(
+            questionary.text,
+            message=f"{key} — Jira board ID  [optional]:",
+            default="",
+        ).strip()
+        summary = _prompt(
+            questionary.text,
+            message=f"{key} — one-line summary:",
+            default=f"{key} project.",
+        ).strip()
+        projects_meta.append({"key": key, "board_id": board_id, "summary": summary})
+
+    return {
+        "project_keys": valid_keys,
+        "default_jira_project": default_key,
+        "projects_meta": projects_meta,
+    }
 
 
 # ── Step 4: Confluence ──────────────────────────────────────────────────────────
@@ -219,6 +244,12 @@ def step_confluence(atlassian: dict[str, str]) -> dict[str, Any]:
     else:
         _fail(msg)
         _info("Proceeding — you can correct this in tools/config.yml later.")
+
+    space_summary = _prompt(
+        questionary.text,
+        message=f"{space_key} — one-line summary (what lives in this space):",
+        default=f"{space_key} space.",
+    ).strip()
 
     read_space = _prompt(
         questionary.text,
@@ -258,6 +289,7 @@ def step_confluence(atlassian: dict[str, str]) -> dict[str, Any]:
 
     return {
         "space_key": space_key,
+        "space_summary": space_summary,
         "read_space": read_space,
         "prd_parent_page_id": prd_parent,
         "market_research_parent_page_id": research_parent,
@@ -655,6 +687,24 @@ def _write_all(
     )
     _ok("mkdocs.yml updated")
 
+    from tools.setup.writers.boards_config_writer import write_boards_config
+    projects_meta = jira.get("projects_meta") or [
+        {"key": k, "board_id": "", "summary": f"{k} project."} for k in jira["project_keys"]
+    ]
+    for p in projects_meta:
+        p.setdefault("confluence_space", confluence["space_key"])
+    write_boards_config(
+        projects=projects_meta,
+        spaces=[{
+            "key": confluence["space_key"],
+            "name": identity["team_name"],
+            "summary": confluence.get("space_summary", ""),
+            "prd_parent_page_id": confluence.get("prd_parent_page_id", ""),
+        }],
+        default_project=jira["default_jira_project"],
+    )
+    _ok("tools/bmm/config-boards.yaml updated")
+
 
 # ── Full wizard ─────────────────────────────────────────────────────────────────
 
@@ -841,6 +891,17 @@ def _apply_jira_patch(atlassian: dict, jira: dict) -> None:
             "story_label": pm.get("story_label", "pm-agent-generated"),
         },
     )
+    from tools.setup.writers.boards_config_writer import write_boards_config
+    projects_meta = jira.get("projects_meta") or [
+        {"key": k, "board_id": "", "summary": f"{k} project."} for k in jira["project_keys"]
+    ]
+    for p in projects_meta:
+        p.setdefault("confluence_space", space_key)
+    write_boards_config(
+        projects=projects_meta,
+        spaces=[{"key": space_key, "name": space_key, "summary": "", "prd_parent_page_id": ""}],
+        default_project=jira["default_jira_project"],
+    )
 
 
 def _apply_confluence_patch(atlassian: dict, confluence: dict) -> None:
@@ -865,4 +926,13 @@ def _apply_confluence_patch(atlassian: dict, confluence: dict) -> None:
             "story_label": pm.get("story_label", "pm-agent-generated"),
         },
         jira_monitor=confluence.get("jira_monitor"),
+    )
+    from tools.setup.writers.boards_config_writer import write_boards_config
+    write_boards_config(
+        projects=[{"key": k, "board_id": "", "summary": f"{k} project.",
+                   "confluence_space": confluence["space_key"]} for k in (project_keys or ["SQUAD1"])],
+        spaces=[{"key": confluence["space_key"], "name": confluence["space_key"],
+                 "summary": confluence.get("space_summary", ""),
+                 "prd_parent_page_id": confluence.get("prd_parent_page_id", "")}],
+        default_project=pm.get("default_jira_project", project_keys[0] if project_keys else "SQUAD1"),
     )

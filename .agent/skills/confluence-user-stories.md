@@ -97,6 +97,12 @@ Save to `tools/bmm/output/stories/story-intent.md`. Signal `story_intent_complet
 
 ## Standalone mode (Confluence coverage audit)
 
+### 0 — Resolve the target space
+
+If a space key isn't given explicitly, load `tools/bmm/config-boards.yaml` and pick
+the space from `confluence_spaces` (use each space's `summary` to choose the right
+one for the initiative, and its `prd_parent_page_id` when publishing).
+
 ### 1 — Scan the space
 
 Retrieve all pages from the specified Confluence space — if a `Filter` keyword was provided, limit to pages whose title or content contains that keyword — record title, page ID, last updated date, and any existing Jira links in the content.

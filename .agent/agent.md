@@ -102,6 +102,10 @@ Use @.agent/agents/analyst.md — run market research on [topic]
 
 - **Config:** `tools/bmm/config.yaml` — `project_knowledge` (memory dir) and
   `output_folder` (generated artifacts, gitignored).
+- **Board & space mapping:** `tools/bmm/config-boards.yaml` — the single source of
+  truth for Jira project → board ID → Confluence space, with a summary of each.
+  Agents load it before any Jira/Confluence action (see mcp-guidelines Rules 3–4).
+  The setup wizard generates it from your project/board/space inputs.
 - **Run the full flow:** invoke `pm.md` → *Run PM Execution Workflow*
   (`tools/bmm/workflows/pm-execution.yaml`).
 - **Outputs** land in `tools/bmm/output/` (gitignored); publish to Confluence via MCP
