@@ -1,7 +1,7 @@
 ---
 name: create-prd
 description: 'Create a PRD from scratch. Use when the user says "lets create a product requirements document" or "I want to create a new PRD"'
-main_config: '{project-root}/_bmad/bmm/config.yaml'
+main_config: '{project-root}/tools/bmm/config.yaml'
 nextStep: './steps-c/step-01-init.md'
 ---
 

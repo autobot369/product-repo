@@ -78,8 +78,8 @@ For **{{research_topic}}**, I will research:
 
 - Document scope confirmation in research file
 - Update frontmatter: `stepsCompleted: [1]`
-- Read fully and execute: `{project-root}/_bmad/bmm/tasks/remote-context-discovery.md` — search Confluence space `{confluence_search_space}` for existing API docs, backend specs, architecture pages, and technical references related to `{{research_topic}}`, and search Jira project `{jira_project}` for relevant technical epics before starting new research
-- Load: `{project-root}/_bmad/bmm/workflows/1-analysis/research/technical-steps/step-02-technical-overview.md`
+- Read fully and execute: `{project-root}/tools/bmm/tasks/remote-context-discovery.md` — search Confluence space `{confluence_search_space}` for existing API docs, backend specs, architecture pages, and technical references related to `{{research_topic}}`, and search Jira project `{jira_project}` for relevant technical epics before starting new research
+- Load: `{project-root}/tools/bmm/workflows/1-analysis/research/technical-steps/step-02-technical-overview.md`
 
 ## APPEND TO DOCUMENT:
 
@@ -133,6 +133,6 @@ When user selects 'C', append scope confirmation:
 
 ## NEXT STEP:
 
-After user selects 'C', load `{project-root}/_bmad/bmm/workflows/1-analysis/research/technical-steps/step-02-technical-overview.md` to begin technology stack analysis.
+After user selects 'C', load `{project-root}/tools/bmm/workflows/1-analysis/research/technical-steps/step-02-technical-overview.md` to begin technology stack analysis.
 
 Remember: This is SCOPE CONFIRMATION ONLY - no actual technical research yet, just confirming the research approach and scope!

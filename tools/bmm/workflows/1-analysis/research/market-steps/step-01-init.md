@@ -138,8 +138,8 @@ Show initial scope document and present continue option:
 
 - Update frontmatter: `stepsCompleted: [1]`
 - Add confirmation note to document: "Scope confirmed by user on {{date}}"
-- Read fully and execute: `{project-root}/_bmad/bmm/tasks/remote-context-discovery.md` — search Confluence space `{confluence_search_space}` for existing market research, customer feedback docs, BA surveys, and competitive analysis related to `{{research_topic}}` before starting new research
-- Load: `{project-root}/_bmad/bmm/workflows/1-analysis/research/market-steps/step-02-customer-behavior.md`
+- Read fully and execute: `{project-root}/tools/bmm/tasks/remote-context-discovery.md` — search Confluence space `{confluence_search_space}` for existing market research, customer feedback docs, BA surveys, and competitive analysis related to `{{research_topic}}` before starting new research
+- Load: `{project-root}/tools/bmm/workflows/1-analysis/research/market-steps/step-02-customer-behavior.md`
 
 #### If 'Modify':
 
@@ -178,6 +178,6 @@ This step ensures:
 
 ## NEXT STEP:
 
-After user confirmation and scope finalization, load `{project-root}/_bmad/bmm/workflows/1-analysis/research/market-steps/step-02-customer-behavior.md` to begin detailed market research with customer insights analysis.
+After user confirmation and scope finalization, load `{project-root}/tools/bmm/workflows/1-analysis/research/market-steps/step-02-customer-behavior.md` to begin detailed market research with customer insights analysis.
 
 Remember: Init steps confirm understanding and scope, not generate research content!

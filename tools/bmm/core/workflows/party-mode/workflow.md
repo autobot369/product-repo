@@ -36,7 +36,7 @@ Load config from `{project-root}/tools/bmm/config.yaml` and resolve:
 
 ### Paths
 
-- `installed_path` = `{project-root}/_bmad/core/workflows/party-mode`
+- `installed_path` = `{project-root}/tools/bmm/core/workflows/party-mode`
 - `agent_manifest_path` = `{project-root}/tools/bmm/core/agent-manifest.csv`
 - `standalone_mode` = `true` (party mode is an interactive workflow)
 

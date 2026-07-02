@@ -84,7 +84,7 @@ Update the main workflow status file:
 
 **Remote Output Publishing:**
 
-Read fully and execute: `{project-root}/_bmad/bmm/tasks/remote-output-push.md`
+Read fully and execute: `{project-root}/tools/bmm/tasks/remote-output-push.md`
 
 This will offer to:
 - Publish the completed UX design specification to Confluence under Feature Grooming (space: `{confluence_publish_space}`, parent: `{confluence_feature_grooming_page_id}`)
@@ -95,7 +95,7 @@ Present options [P] Publish to Confluence / [S] Skip and wait for user selection
 
 ### 4. Suggest Next Steps
 
-UX Design complete. Read fully and follow: `{project-root}/_bmad/core/tasks/help.md`
+UX Design complete. Read fully and follow: `{project-root}/tools/bmm/core/tasks/help.md`
 
 ### 5. Final Completion Confirmation
 

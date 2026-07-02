@@ -43,7 +43,7 @@ completedAt: '{{current_date}}'
 
 **Remote Output Publishing:**
 
-Read fully and execute: `{project-root}/_bmad/bmm/tasks/remote-output-push.md`
+Read fully and execute: `{project-root}/tools/bmm/tasks/remote-output-push.md`
 
 This will offer to:
 - Publish the completed architecture document to Confluence under Feature Grooming (space: `{confluence_publish_space}`, parent: `{confluence_feature_grooming_page_id}`)
@@ -55,7 +55,7 @@ Present options [P] Confluence / [J] Jira Epics / [B] Both / [S] Skip and wait f
 
 ### 4. Next Steps Guidance
 
-Architecture complete. Read fully and follow: `{project-root}/_bmad/core/tasks/help.md`
+Architecture complete. Read fully and follow: `{project-root}/tools/bmm/core/tasks/help.md`
 
 Upon Completion of task output: offer to answer any questions about the Architecture Document.
 
