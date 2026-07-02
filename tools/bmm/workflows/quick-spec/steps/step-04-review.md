@@ -138,7 +138,7 @@ b) **HALT and wait for user selection.**
 #### Menu Handling Logic:
 
 - IF A: Read fully and follow: `{advanced_elicitation}` with current spec content, process enhanced insights, ask user "Accept improvements? (y/n)", if yes update spec then redisplay menu, if no keep original then redisplay menu
-- IF B: Read the entire workflow file at `{quick_dev_workflow}` and follow the instructions with the final spec file (warn: fresh context is better)
+- IF B: Recommend running implementation in a FRESH CONTEXT — copy the `quick-dev {finalFile}` prompt shown above and run it in a new session (best results). An in-context handoff workflow is not bundled with this skeleton.
 - IF D: Exit workflow - display final confirmation and path to spec
 - IF P: Read fully and follow: `{party_mode_exec}` with current spec content, process collaborative insights, ask user "Accept changes? (y/n)", if yes update spec then redisplay menu, if no keep original then redisplay menu
 - IF R: Execute Adversarial Review (see below)
@@ -151,11 +151,9 @@ b) **HALT and wait for user selection.**
 
 #### Adversarial Review [R] Process:
 
-1. **Invoke Adversarial Review Task**:
-       > With `{finalFile}` constructed, load and follow the review task. If possible, use information asymmetry: load this task, and only it, in a separate subagent or process with read access to the project, but no context except the `{finalFile}`.
-       <invoke-task>Review {finalFile} using {project-root}/_bmad/core/tasks/review-adversarial-general.xml</invoke-task>
-       > **Platform fallback:** If task invocation not available, load the task file and follow its instructions inline, passing `{finalFile}` as the content.
-       > The task should: review `{finalFile}` and return a list of findings.
+1. **Run an adversarial review of `{finalFile}`**:
+       > If possible, use information asymmetry: run this review in a separate subagent or process with read access to the project but no context except `{finalFile}`.
+       > Review `{finalFile}` as a skeptical reviewer: challenge each assumption, hunt for gaps, ambiguities, unhandled edge cases, and unstated dependencies, then return a concrete list of findings (each with severity and a specific fix).
 
     2. **Process Findings**:
        > Capture the findings from the task output.

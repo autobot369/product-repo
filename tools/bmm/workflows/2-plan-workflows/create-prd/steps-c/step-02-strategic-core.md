@@ -26,7 +26,7 @@ Next: User Journey Mapping (Step 4)
 
 Present a single dense structured intake form that captures Problem Statement,
 Target User, and Success Metrics in one pass. Pre-fill from any loaded input
-documents (brief, research). John reviews and completes in one shot.
+documents (brief, research). Optimus Prime reviews and completes in one shot.
 Generate Executive Summary + Success Criteria sections directly from the filled form.
 
 ---

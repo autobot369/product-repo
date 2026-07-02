@@ -95,7 +95,7 @@ Perform final validation of the product brief:
 
 **Remote Output Publishing:**
 
-Read fully and execute: `{project-root}/_bmad/bmm/tasks/remote-output-push.md`
+Read fully and execute: `{project-root}/tools/bmm/tasks/remote-output-push.md`
 
 This will offer to:
 - Publish the completed product brief to Confluence under Feature Grooming (space: `{confluence_publish_space}`, parent: `{confluence_feature_grooming_page_id}`)
@@ -141,7 +141,7 @@ Recap that the brief captures everything needed to guide subsequent product deve
 
 ### 5. Suggest next steps
 
-Product Brief complete. Read fully and follow: `{project-root}/_bmad/core/tasks/help.md`
+Product Brief complete. Type `/bmad-help` for suggested next steps.
 
 ---
 

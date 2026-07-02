@@ -69,7 +69,7 @@ Update the main workflow status file if there is one:
 
 **Remote Output Publishing:**
 
-Read fully and execute: `{project-root}/_bmad/bmm/tasks/remote-output-push.md`
+Read fully and execute: `{project-root}/tools/bmm/tasks/remote-output-push.md`
 
 This will offer to:
 - Publish the completed PRD to Confluence under Feature Grooming (space: `{confluence_publish_space}`, parent: `{confluence_feature_grooming_page_id}`)
@@ -101,7 +101,7 @@ Offer validation workflows to ensure PRD is ready for implementation:
 
 ### 4. Suggest Next Workflows
 
-PRD complete. Read fully and follow: `{project-root}/_bmad/core/tasks/help.md`
+PRD complete. Type `/bmad-help` for suggested next steps.
 
 ### 5. Final Completion Confirmation
 

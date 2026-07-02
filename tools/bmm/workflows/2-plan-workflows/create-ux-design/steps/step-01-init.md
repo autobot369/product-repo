@@ -44,7 +44,7 @@ First, check if the output document already exists:
 
 If the document exists and has frontmatter with `stepsCompleted`:
 
-- **STOP here** and load `{project-root}/_bmad/bmm/workflows/2-plan-workflows/create-ux-design/steps/step-01b-continue.md` immediately
+- **STOP here** and load `{project-root}/tools/bmm/workflows/2-plan-workflows/create-ux-design/steps/step-01b-continue.md` immediately
 - Do not proceed with any initialization tasks
 - Let step-01b handle the continuation logic
 
@@ -82,7 +82,7 @@ Try to discover the following:
 
 **Load live Confluence and Jira context before proceeding:**
 
-Read fully and execute: `{project-root}/_bmad/bmm/tasks/remote-context-discovery.md`
+Read fully and execute: `{project-root}/tools/bmm/tasks/remote-context-discovery.md`
 
 This will search Confluence space `{confluence_search_space}` for pages related to `{project_name}` (especially UX specs, design guidelines, and prior feature docs), fetch the most relevant ones, and add them to frontmatter `inputDocuments`. Report findings alongside local document discovery.
 
@@ -118,7 +118,7 @@ Do you have any other documents you'd like me to include, or shall we continue t
 
 ## NEXT STEP:
 
-After user selects [C] to continue, ensure the file `{planning_artifacts}/ux-design-specification.md` has been created and saved, and then load `{project-root}/_bmad/bmm/workflows/2-plan-workflows/create-ux-design/steps/step-02-discovery.md` to begin the UX discovery phase.
+After user selects [C] to continue, ensure the file `{planning_artifacts}/ux-design-specification.md` has been created and saved, and then load `{project-root}/tools/bmm/workflows/2-plan-workflows/create-ux-design/steps/step-02-discovery.md` to begin the UX discovery phase.
 
 Remember: Do NOT proceed to step-02 until output file has been updated and user explicitly selects [C] to continue!
 

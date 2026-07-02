@@ -1,0 +1,18 @@
+name: leak-scan
+
+# Fails the build if organisation-specific content (real tenant URLs, internal
+# IDs, personal names, vendor jargon) is committed to this public skeleton.
+# See tools/leak-scan.sh for the pattern list — tune it for your own org.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  leak-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan tracked files for private content
+        run: bash tools/leak-scan.sh

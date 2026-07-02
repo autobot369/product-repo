@@ -2,13 +2,16 @@
 wizard.py — interactive setup wizard using questionary + rich.
 
 Steps:
-  1  Identity          (team name, PM name, site name)
-  2  Atlassian creds   (base URL, email, API token)  → live validation
-  3  Jira              (project keys, default key)   → live validation
-  4  Confluence        (space key, optional page IDs) → live validation
-  5  Claude / BMM      (model, language, skill level)
-  6  Template review   (open ~/.claude/agents/*.md and ~/.claude/skills/*.md)
-  7  Migration         (optional confluence-migration run)
+  1   Identity          (team name, PM name, site name)
+  2   Atlassian creds   (base URL, email, API token)  → live validation
+  2b  GitHub token      (optional — for code grounding)
+  3   Jira              (project keys, default key)   → live validation
+  4   Confluence        (space key, optional page IDs) → live validation
+  5   Claude / BMM      (model, language, skill level)
+  6   Template review   (open .agent/agents/*.md and .agent/skills/*.md)
+  7   Global install    (copy agents, skills, and BMM engine into ~/.claude/)
+  6b  Live memory       (optional — enable the scheduled memory-sync GHA)
+  8   Migration         (optional confluence-migration run)
 
 run_reconfigure() presents a menu for partial re-runs of any step.
 """
@@ -48,8 +51,8 @@ CLAUDE_MODELS = [
 SKILL_LEVELS = ["beginner", "intermediate", "expert"]
 
 _GLOBAL_CLAUDE = pathlib.Path.home() / ".claude"
-AGENT_FILES = sorted((REPO_ROOT / ".claude" / "agents").glob("*.md"))
-SKILL_FILES = sorted((REPO_ROOT / ".claude" / "skills").glob("*.md"))
+AGENT_FILES = sorted((REPO_ROOT / ".agent" / "agents").glob("*.md"))
+SKILL_FILES = sorted((REPO_ROOT / ".agent" / "skills").glob("*.md"))
 
 
 # ── helpers ─────────────────────────────────────────────────────────────────────
@@ -129,7 +132,7 @@ def step_atlassian(defaults: dict[str, str] | None = None) -> dict[str, str]:
 
         if ok:
             _ok(f"Energon Levels: Optimal.  {msg}")
-            console.print("  [dim]Connection established. You're looking more optimized than a refreshed product vision, Shiv.[/dim]")
+            console.print("  [dim]Connection established. You're looking more optimized than a refreshed product vision, Commander.[/dim]")
             return {"base_url": base_url, "email": email, "token": token}
         else:
             _fail(f"Jira is acting like a Decepticon again. {msg}")
@@ -185,7 +188,32 @@ def step_jira(atlassian: dict[str, str]) -> dict[str, Any]:
             choices=valid_keys,
         )
 
-    return {"project_keys": valid_keys, "default_jira_project": default_key}
+    # Per-project board ID + one-line summary → config-boards.yaml (the mapping
+    # agents load to resolve where to push stories and what each project is for).
+    console.print()
+    _info("For each project: the board ID (needed to push stories to a sprint) and a")
+    _info("one-line summary (helps agents pick the right project for an initiative).")
+    _info("Find a board ID in its board URL: .../boards/<BOARD_ID>. Leave blank to skip.")
+    projects_meta: list[dict] = []
+    for key in valid_keys:
+        console.print()
+        board_id = _prompt(
+            questionary.text,
+            message=f"{key} — Jira board ID  [optional]:",
+            default="",
+        ).strip()
+        summary = _prompt(
+            questionary.text,
+            message=f"{key} — one-line summary:",
+            default=f"{key} project.",
+        ).strip()
+        projects_meta.append({"key": key, "board_id": board_id, "summary": summary})
+
+    return {
+        "project_keys": valid_keys,
+        "default_jira_project": default_key,
+        "projects_meta": projects_meta,
+    }
 
 
 # ── Step 4: Confluence ──────────────────────────────────────────────────────────
@@ -216,6 +244,12 @@ def step_confluence(atlassian: dict[str, str]) -> dict[str, Any]:
     else:
         _fail(msg)
         _info("Proceeding — you can correct this in tools/config.yml later.")
+
+    space_summary = _prompt(
+        questionary.text,
+        message=f"{space_key} — one-line summary (what lives in this space):",
+        default=f"{space_key} space.",
+    ).strip()
 
     read_space = _prompt(
         questionary.text,
@@ -255,6 +289,7 @@ def step_confluence(atlassian: dict[str, str]) -> dict[str, Any]:
 
     return {
         "space_key": space_key,
+        "space_summary": space_summary,
         "read_space": read_space,
         "prd_parent_page_id": prd_parent,
         "market_research_parent_page_id": research_parent,
@@ -317,11 +352,11 @@ def step_templates() -> None:
         reviewable.append(("skill", path))
 
     if AGENT_FILES:
-        console.print("  [bold]Agent personas[/bold] (.claude/agents/):")
+        console.print("  [bold]Agent personas[/bold] (.agent/agents/):")
         for path in AGENT_FILES:
             console.print(f"    [cyan]{path.name}[/cyan]")
     if SKILL_FILES:
-        console.print("  [bold]Skill playbooks[/bold] (.claude/skills/):")
+        console.print("  [bold]Skill playbooks[/bold] (.agent/skills/):")
         for path in SKILL_FILES:
             console.print(f"    [cyan]{path.name}[/cyan]")
 
@@ -342,8 +377,8 @@ def step_templates() -> None:
     if "Skip" in scope:
         console.print()
         _info("You can review them later:")
-        _info("  .claude/agents/   — agent persona files")
-        _info("  .claude/skills/   — skill playbook files")
+        _info("  .agent/agents/   — agent persona files")
+        _info("  .agent/skills/   — skill playbook files")
         return
 
     files_to_open: list[pathlib.Path] = []
@@ -432,7 +467,7 @@ def step_install_global() -> None:
     errors: list[str] = []
 
     # Agents
-    src_agents = REPO_ROOT / ".claude" / "agents"
+    src_agents = REPO_ROOT / ".agent" / "agents"
     dst_agents = global_claude / "agents"
     dst_agents.mkdir(exist_ok=True)
     for f in src_agents.glob("*.md"):
@@ -443,7 +478,7 @@ def step_install_global() -> None:
     _ok(f"Agents → {dst_agents}")
 
     # Skills
-    src_skills = REPO_ROOT / ".claude" / "skills"
+    src_skills = REPO_ROOT / ".agent" / "skills"
     dst_skills = global_claude / "skills"
     dst_skills.mkdir(exist_ok=True)
     for f in src_skills.glob("*.md"):
@@ -470,7 +505,7 @@ def step_install_global() -> None:
     _ok(f"BMM engine → {dst_bmm}")
 
     # Global CLAUDE.md
-    src_global_md = REPO_ROOT / ".claude" / "global-CLAUDE.md"
+    src_global_md = REPO_ROOT / ".agent" / "global-CLAUDE.md"
     dst_global_md = global_claude / "CLAUDE.md"
     if src_global_md.exists():
         try:
@@ -491,6 +526,61 @@ def step_install_global() -> None:
         console.print()
         console.print("  [green bold]Global install complete.[/green bold]")
         console.print("  [dim]Agents and skills now load automatically in every repo you open with Claude Code.[/dim]")
+
+
+# ── Step 2b: GitHub token (optional, for code grounding) ─────────────────────────
+
+def step_github() -> dict[str, str]:
+    _section("Step 2b — GitHub  (optional)")
+    _info("Lets agents verify real code contracts before writing Technical Notes.")
+    _info("A read-only token with 'Contents' access to the repos you build against is enough.")
+    _info("Create one at https://github.com/settings/tokens — or leave blank to skip.")
+    console.print()
+
+    token = _prompt(questionary.password, message="GitHub token (blank to skip):")
+    if not token.strip():
+        _info("Skipping — code grounding will run in UNVERIFIED mode until a token is set.")
+        return {"github_token": ""}
+    _ok("GitHub token captured — stored to your local .env only.")
+    return {"github_token": token.strip()}
+
+
+# ── Step 6b: Live memory (memory-sync GHA) ───────────────────────────────────────
+
+def step_memory_sync() -> None:
+    import re as _re
+
+    _section("Step 6b — Live Memory  (optional)")
+    console.print(
+        "  Keep your journey 'memory' (docs/user-journeys/) in step with Jira/Confluence.\n"
+        "  Enabling this uncomments the weekly schedule in the memory-sync GitHub Action,\n"
+        "  which opens a PR whenever a journey's live sources have drifted.\n"
+    )
+
+    enable = _prompt(
+        questionary.confirm,
+        message="Enable the scheduled memory-sync workflow?",
+        default=False,
+    )
+    if not enable:
+        _info("Left disabled — run it manually anytime via the Actions tab (workflow_dispatch),")
+        _info("or `python tools/memory-sync/detect_drift.py` locally.")
+        return
+
+    wf = REPO_ROOT / ".github" / "workflows" / "memory-sync.yml"
+    if not wf.exists():
+        _fail("memory-sync.yml not found — skipping.")
+        return
+
+    text = wf.read_text()
+    # Uncomment the schedule block (the two commented lines).
+    text = _re.sub(r"(?m)^  # schedule:\n", "  schedule:\n", text)
+    text = _re.sub(r'(?m)^  #   - cron: (".*?".*)$', r"    - cron: \1", text)
+    wf.write_text(text)
+    _ok("Scheduled memory-sync enabled in .github/workflows/memory-sync.yml")
+    console.print()
+    _info("Add these repo secrets (Settings → Secrets → Actions) for it to run:")
+    _info("  ATLASSIAN_EMAIL, ATLASSIAN_API_TOKEN")
 
 
 # ── Step 8: Confluence migration (optional) ──────────────────────────────────────
@@ -547,6 +637,7 @@ def _write_all(
     jira: dict,
     confluence: dict,
     bmm: dict,
+    github: dict | None = None,
 ) -> None:
     from tools.setup.writers.env_writer import write_env, ensure_env_example
     from tools.setup.writers.config_writer import write_config
@@ -556,10 +647,13 @@ def _write_all(
     _section("Writing configuration")
 
     ensure_env_example()
-    write_env({
+    env_vars = {
         "ATLASSIAN_EMAIL": atlassian["email"],
         "ATLASSIAN_API_TOKEN": atlassian["token"],
-    })
+    }
+    if github and github.get("github_token"):
+        env_vars["GITHUB_TOKEN"] = github["github_token"]
+    write_env(env_vars)
     _ok(".env updated")
 
     write_config(
@@ -593,20 +687,40 @@ def _write_all(
     )
     _ok("mkdocs.yml updated")
 
+    from tools.setup.writers.boards_config_writer import write_boards_config
+    projects_meta = jira.get("projects_meta") or [
+        {"key": k, "board_id": "", "summary": f"{k} project."} for k in jira["project_keys"]
+    ]
+    for p in projects_meta:
+        p.setdefault("confluence_space", confluence["space_key"])
+    write_boards_config(
+        projects=projects_meta,
+        spaces=[{
+            "key": confluence["space_key"],
+            "name": identity["team_name"],
+            "summary": confluence.get("space_summary", ""),
+            "prd_parent_page_id": confluence.get("prd_parent_page_id", ""),
+        }],
+        default_project=jira["default_jira_project"],
+    )
+    _ok("tools/bmm/config-boards.yaml updated")
+
 
 # ── Full wizard ─────────────────────────────────────────────────────────────────
 
 def run_wizard() -> None:
     identity = step_identity()
     atlassian = step_atlassian()
+    github = step_github()
     jira = step_jira(atlassian)
     confluence = step_confluence(atlassian)
     bmm = step_bmm()
 
-    _write_all(identity, atlassian, jira, confluence, bmm)
+    _write_all(identity, atlassian, jira, confluence, bmm, github)
 
     step_templates()
     step_install_global()
+    step_memory_sync()
     step_migration(atlassian)
 
     _section("ACTIVATION COMPLETE")
@@ -631,6 +745,7 @@ _RECONFIG_SECTIONS = [
     ("Claude / BMM settings", "bmm"),
     ("Agent persona templates", "templates"),
     ("Install global Claude tools (~/.claude/)", "install_global"),
+    ("Enable live memory (memory-sync GHA)", "memory_sync"),
     ("Run Confluence migration", "migration"),
     ("Exit", "exit"),
 ]
@@ -724,6 +839,8 @@ def run_reconfigure() -> None:
             step_templates()
         elif key == "install_global":
             step_install_global()
+        elif key == "memory_sync":
+            step_memory_sync()
         elif key == "migration":
             step_migration(atlassian)
 
@@ -774,6 +891,17 @@ def _apply_jira_patch(atlassian: dict, jira: dict) -> None:
             "story_label": pm.get("story_label", "pm-agent-generated"),
         },
     )
+    from tools.setup.writers.boards_config_writer import write_boards_config
+    projects_meta = jira.get("projects_meta") or [
+        {"key": k, "board_id": "", "summary": f"{k} project."} for k in jira["project_keys"]
+    ]
+    for p in projects_meta:
+        p.setdefault("confluence_space", space_key)
+    write_boards_config(
+        projects=projects_meta,
+        spaces=[{"key": space_key, "name": space_key, "summary": "", "prd_parent_page_id": ""}],
+        default_project=jira["default_jira_project"],
+    )
 
 
 def _apply_confluence_patch(atlassian: dict, confluence: dict) -> None:
@@ -798,4 +926,13 @@ def _apply_confluence_patch(atlassian: dict, confluence: dict) -> None:
             "story_label": pm.get("story_label", "pm-agent-generated"),
         },
         jira_monitor=confluence.get("jira_monitor"),
+    )
+    from tools.setup.writers.boards_config_writer import write_boards_config
+    write_boards_config(
+        projects=[{"key": k, "board_id": "", "summary": f"{k} project.",
+                   "confluence_space": confluence["space_key"]} for k in (project_keys or ["SQUAD1"])],
+        spaces=[{"key": confluence["space_key"], "name": confluence["space_key"],
+                 "summary": confluence.get("space_summary", ""),
+                 "prd_parent_page_id": confluence.get("prd_parent_page_id", "")}],
+        default_project=pm.get("default_jira_project", project_keys[0] if project_keys else "SQUAD1"),
     )

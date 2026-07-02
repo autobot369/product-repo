@@ -198,7 +198,7 @@ For a legacy space with undocumented features, run `/confluence-user-stories` al
 | Monthly market-research scheduler day/time | `tools/config.yml` | `pm_workers.scheduler.*` |
 | Atlassian base URL, project keys | `tools/config.yml` | `atlassian.*`, `jira.projects` |
 | `ANTHROPIC_API_KEY`, `ATLASSIAN_EMAIL`, `ATLASSIAN_API_TOKEN` | `.env` (repo root) | — |
-| Agent skill prompts | `.claude/skills/*.md` | — |
+| Agent skill prompts | `.agent/skills/*.md` | — |
 
 To point agents at a different Confluence space (e.g. for a new team or business unit), update `read_space` and `publish_space` in `tools/config.yml` — no code changes required.
 

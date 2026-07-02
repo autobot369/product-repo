@@ -17,6 +17,10 @@ tools/bmm/output/
 tools/confluence-migration/output/
 tools/confluence-migration/cache/
 
+# memory-sync runtime state (regenerated each run)
+tools/memory-sync/.sync_state.json
+tools/memory-sync/SYNC_REPORT.md
+
 # Instance-specific config (copy from config.example.yml)
 tools/confluence-migration/config.yml
 

@@ -95,7 +95,7 @@ last_updated: "{YYYY-MM-DD}"
   One-line invocation example. Shows an agent how to reference this registry.
 -->
 ```
-Use @.claude/registries/{domain}/{slug}.md — look up owner and API endpoint for {capability}
+Use @.agent/registries/{domain}/{slug}.md — look up owner and API endpoint for {capability}
 ```
 
 ```

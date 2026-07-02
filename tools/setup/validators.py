@@ -176,6 +176,14 @@ def run_health_check(
     else:
         _row("Anthropic API key", False, "ANTHROPIC_API_KEY not set in .env")
 
+    # GitHub token is optional (code grounding) — absence is informational, not a failure.
+    github_token = os.getenv("GITHUB_TOKEN", "")
+    if github_token:
+        table.add_row("GitHub token", "[green]✓ OK[/green]", "GITHUB_TOKEN set — code grounding enabled")
+    else:
+        table.add_row("GitHub token", "[yellow]— SKIP[/yellow]",
+                      "GITHUB_TOKEN not set (optional) — code grounding runs UNVERIFIED")
+
     console.print(table)
     if all_ok:
         console.print("\n[green bold]All checks passed.[/green bold]")

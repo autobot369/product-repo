@@ -118,7 +118,7 @@ Try to discover the following:
 
 **Load live Confluence and Jira context before proceeding:**
 
-Read fully and execute: `{project-root}/_bmad/bmm/tasks/remote-context-discovery.md`
+Read fully and execute: `{project-root}/tools/bmm/tasks/remote-context-discovery.md`
 
 This will search Confluence space `{confluence_search_space}` for pages related to `{project_name}`, fetch the most relevant ones, search Jira project `{jira_project}` for related in-flight issues, and add all findings to frontmatter `inputDocuments`. Report findings to the user alongside the local document discovery results.
 

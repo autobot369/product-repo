@@ -44,7 +44,7 @@ First, check if the output document already exists:
 
 If the document exists and has frontmatter with `stepsCompleted`:
 
-- **STOP here** and load `{project-root}/_bmad/bmm/workflows/3-solutioning/create-architecture/steps/step-01b-continue.md` immediately
+- **STOP here** and load `{project-root}/tools/bmm/workflows/3-solutioning/create-architecture/steps/step-01b-continue.md` immediately
 - Do not proceed with any initialization tasks
 - Let step-01b handle the continuation logic
 
@@ -84,7 +84,7 @@ Try to discover the following:
 
 **Load live Confluence and Jira context before proceeding:**
 
-Read fully and execute: `{project-root}/_bmad/bmm/tasks/remote-context-discovery.md`
+Read fully and execute: `{project-root}/tools/bmm/tasks/remote-context-discovery.md`
 
 This will search Confluence space `{confluence_search_space}` for pages related to `{project_name}` (especially technical specs, API docs, backend references, and prior architecture decisions), fetch the most relevant ones, search Jira project `{jira_project}` for related epics and technical stories, and add all findings to frontmatter `inputDocuments`. Report findings alongside local document discovery.
 
@@ -156,6 +156,6 @@ Ready to begin architectural decision making. Do you have any other documents yo
 
 ## NEXT STEP:
 
-After user selects [C] to continue, only after ensuring all the template output has been created, then load `{project-root}/_bmad/bmm/workflows/3-solutioning/create-architecture/steps/step-02-context.md` to analyze the project context and begin architectural decision making.
+After user selects [C] to continue, only after ensuring all the template output has been created, then load `{project-root}/tools/bmm/workflows/3-solutioning/create-architecture/steps/step-02-context.md` to analyze the project context and begin architectural decision making.
 
 Remember: Do NOT proceed to step-02 until user explicitly selects [C] from the menu and setup is confirmed!
