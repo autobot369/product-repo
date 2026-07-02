@@ -2,14 +2,16 @@
 wizard.py — interactive setup wizard using questionary + rich.
 
 Steps:
-  1  Identity          (team name, PM name, site name)
-  2  Atlassian creds   (base URL, email, API token)  → live validation
-  3  Jira              (project keys, default key)   → live validation
-  4  Confluence        (space key, optional page IDs) → live validation
-  5  Claude / BMM      (model, language, skill level)
-  6  Template review   (open .agent/agents/*.md and .agent/skills/*.md)
-  7  Global install    (copy agents, skills, and BMM engine into ~/.claude/)
-  8  Migration         (optional confluence-migration run)
+  1   Identity          (team name, PM name, site name)
+  2   Atlassian creds   (base URL, email, API token)  → live validation
+  2b  GitHub token      (optional — for code grounding)
+  3   Jira              (project keys, default key)   → live validation
+  4   Confluence        (space key, optional page IDs) → live validation
+  5   Claude / BMM      (model, language, skill level)
+  6   Template review   (open .agent/agents/*.md and .agent/skills/*.md)
+  7   Global install    (copy agents, skills, and BMM engine into ~/.claude/)
+  6b  Live memory       (optional — enable the scheduled memory-sync GHA)
+  8   Migration         (optional confluence-migration run)
 
 run_reconfigure() presents a menu for partial re-runs of any step.
 """
@@ -494,6 +496,61 @@ def step_install_global() -> None:
         console.print("  [dim]Agents and skills now load automatically in every repo you open with Claude Code.[/dim]")
 
 
+# ── Step 2b: GitHub token (optional, for code grounding) ─────────────────────────
+
+def step_github() -> dict[str, str]:
+    _section("Step 2b — GitHub  (optional)")
+    _info("Lets agents verify real code contracts before writing Technical Notes.")
+    _info("A read-only token with 'Contents' access to the repos you build against is enough.")
+    _info("Create one at https://github.com/settings/tokens — or leave blank to skip.")
+    console.print()
+
+    token = _prompt(questionary.password, message="GitHub token (blank to skip):")
+    if not token.strip():
+        _info("Skipping — code grounding will run in UNVERIFIED mode until a token is set.")
+        return {"github_token": ""}
+    _ok("GitHub token captured — stored to your local .env only.")
+    return {"github_token": token.strip()}
+
+
+# ── Step 6b: Live memory (memory-sync GHA) ───────────────────────────────────────
+
+def step_memory_sync() -> None:
+    import re as _re
+
+    _section("Step 6b — Live Memory  (optional)")
+    console.print(
+        "  Keep your journey 'memory' (docs/user-journeys/) in step with Jira/Confluence.\n"
+        "  Enabling this uncomments the weekly schedule in the memory-sync GitHub Action,\n"
+        "  which opens a PR whenever a journey's live sources have drifted.\n"
+    )
+
+    enable = _prompt(
+        questionary.confirm,
+        message="Enable the scheduled memory-sync workflow?",
+        default=False,
+    )
+    if not enable:
+        _info("Left disabled — run it manually anytime via the Actions tab (workflow_dispatch),")
+        _info("or `python tools/memory-sync/detect_drift.py` locally.")
+        return
+
+    wf = REPO_ROOT / ".github" / "workflows" / "memory-sync.yml"
+    if not wf.exists():
+        _fail("memory-sync.yml not found — skipping.")
+        return
+
+    text = wf.read_text()
+    # Uncomment the schedule block (the two commented lines).
+    text = _re.sub(r"(?m)^  # schedule:\n", "  schedule:\n", text)
+    text = _re.sub(r'(?m)^  #   - cron: (".*?".*)$', r"    - cron: \1", text)
+    wf.write_text(text)
+    _ok("Scheduled memory-sync enabled in .github/workflows/memory-sync.yml")
+    console.print()
+    _info("Add these repo secrets (Settings → Secrets → Actions) for it to run:")
+    _info("  ATLASSIAN_EMAIL, ATLASSIAN_API_TOKEN")
+
+
 # ── Step 8: Confluence migration (optional) ──────────────────────────────────────
 
 def step_migration(atlassian: dict[str, str]) -> None:
@@ -548,6 +605,7 @@ def _write_all(
     jira: dict,
     confluence: dict,
     bmm: dict,
+    github: dict | None = None,
 ) -> None:
     from tools.setup.writers.env_writer import write_env, ensure_env_example
     from tools.setup.writers.config_writer import write_config
@@ -557,10 +615,13 @@ def _write_all(
     _section("Writing configuration")
 
     ensure_env_example()
-    write_env({
+    env_vars = {
         "ATLASSIAN_EMAIL": atlassian["email"],
         "ATLASSIAN_API_TOKEN": atlassian["token"],
-    })
+    }
+    if github and github.get("github_token"):
+        env_vars["GITHUB_TOKEN"] = github["github_token"]
+    write_env(env_vars)
     _ok(".env updated")
 
     write_config(
@@ -600,14 +661,16 @@ def _write_all(
 def run_wizard() -> None:
     identity = step_identity()
     atlassian = step_atlassian()
+    github = step_github()
     jira = step_jira(atlassian)
     confluence = step_confluence(atlassian)
     bmm = step_bmm()
 
-    _write_all(identity, atlassian, jira, confluence, bmm)
+    _write_all(identity, atlassian, jira, confluence, bmm, github)
 
     step_templates()
     step_install_global()
+    step_memory_sync()
     step_migration(atlassian)
 
     _section("ACTIVATION COMPLETE")
@@ -632,6 +695,7 @@ _RECONFIG_SECTIONS = [
     ("Claude / BMM settings", "bmm"),
     ("Agent persona templates", "templates"),
     ("Install global Claude tools (~/.claude/)", "install_global"),
+    ("Enable live memory (memory-sync GHA)", "memory_sync"),
     ("Run Confluence migration", "migration"),
     ("Exit", "exit"),
 ]
@@ -725,6 +789,8 @@ def run_reconfigure() -> None:
             step_templates()
         elif key == "install_global":
             step_install_global()
+        elif key == "memory_sync":
+            step_memory_sync()
         elif key == "migration":
             step_migration(atlassian)
 

@@ -62,11 +62,13 @@ The wizard walks you through 8 guided steps:
 |------|-------------|
 | 1 — Team Identity | Sets your squad name, PM name, and MkDocs site title |
 | 2 — Atlassian Credentials | Securely writes your email + API token to `.env` (never to tracked files) and validates live |
+| 2b — GitHub Token *(optional)* | Stores a read-only `GITHUB_TOKEN` in `.env` so agents can ground Technical Notes in real code |
 | 3 — Jira | Registers your project keys and validates each one against the API |
 | 4 — Confluence | Maps your space key and optional parent page IDs for PRDs, research, and reports |
 | 5 — Claude / BMM | Selects your primary Claude model, language, and skill level |
 | 6 — Agent Templates | Opens each `.agent/agents/` persona and `.agent/skills/` file for you to personalise |
 | 7 — Global Claude Install | Copies agents, skills, and the BMM engine into `~/.claude/` so they load in every repo |
+| 6b — Live Memory *(optional)* | Enables the scheduled `memory-sync` GitHub Action that keeps `docs/` journeys in step with Jira/Confluence |
 | 8 — Migration *(optional)* | Imports your existing Confluence space into `docs/` as versioned Markdown |
 
 After setup:
