@@ -1,17 +1,17 @@
 """
 wizard.py — interactive setup wizard using questionary + rich.
 
-Steps:
-  1   Identity          (team name, PM name, site name)
-  2   Atlassian creds   (base URL, email, API token)  → live validation
-  2b  GitHub token      (optional — for code grounding)
-  3   Jira              (project keys, default key)   → live validation
-  4   Confluence        (space key, optional page IDs) → live validation
-  5   Claude / BMM      (model, language, skill level)
-  6   Template review   (open .agent/agents/*.md and .agent/skills/*.md)
-  7   Global install    (copy agents, skills, and BMM engine into ~/.claude/)
-  6b  Live memory       (optional — enable the scheduled memory-sync GHA)
-  8   Migration         (optional confluence-migration run)
+Steps (in run order; optional ones can be skipped):
+   1  Identity        (team name, PM name, site name)
+   2  Atlassian creds (base URL, email, API token)          → live validation
+   3  GitHub token    (optional — for code grounding)
+   4  Jira            (project keys + board ID + summary)   → live validation → config-boards.yaml
+   5  Confluence      (space key + summary + page IDs)      → live validation → config-boards.yaml
+   6  Claude / BMM    (model, language, skill level)
+   7  Template review (open .agent/agents/*.md and .agent/skills/*.md)
+   8  Global install  (copy agents, skills, and BMM engine into ~/.claude/)
+   9  Live memory     (optional — enable the scheduled memory-sync GHA)
+  10  Migration       (optional confluence-migration run)
 
 run_reconfigure() presents a menu for partial re-runs of any step.
 """
@@ -151,7 +151,7 @@ def step_atlassian(defaults: dict[str, str] | None = None) -> dict[str, str]:
 def step_jira(atlassian: dict[str, str]) -> dict[str, Any]:
     from tools.setup.validators import validate_jira_project
 
-    _section("Step 3 — Jira")
+    _section("Step 4 — Jira")
     _info("The Conflict at Confluence. Aligning the Autobots and the stakeholders.")
     console.print()
 
@@ -221,7 +221,7 @@ def step_jira(atlassian: dict[str, str]) -> dict[str, Any]:
 def step_confluence(atlassian: dict[str, str]) -> dict[str, Any]:
     from tools.setup.validators import validate_confluence_space
 
-    _section("Step 4 — Confluence")
+    _section("Step 5 — Confluence")
     _info("Scanning the Horizon. Plotting the coordinates for Q4.")
     _info("Searching the Knowledge Base... it's a bit of a scrapheap in there, but we'll find a signal.")
     _info("Page IDs are optional — leave blank to skip that publish target.")
@@ -304,7 +304,7 @@ def step_confluence(atlassian: dict[str, str]) -> dict[str, Any]:
 # ── Step 5: Claude / BMM ────────────────────────────────────────────────────────
 
 def step_bmm() -> dict[str, str]:
-    _section("Step 5 — Claude & BMM Settings")
+    _section("Step 6 — Claude & BMM Settings")
     console.print()
 
     model = _prompt(
@@ -333,7 +333,7 @@ def step_bmm() -> dict[str, str]:
 # ── Step 6: Template verification ───────────────────────────────────────────────
 
 def step_templates() -> None:
-    _section("Step 6 — Agent Personas & Skills")
+    _section("Step 7 — Agent Personas & Skills")
     console.print(
         "  Want to review the blueprints?\n"
         "  Inspecting the agent personas and skills now prevents a total system collapse during the sprint.\n"
@@ -439,7 +439,7 @@ def step_install_global() -> None:
     """Copy agents, skills, and BMM engine from repo into ~/.claude/ globally."""
     import shutil
 
-    _section("Step 7 — Install Global Claude Tools")
+    _section("Step 8 — Install Global Claude Tools")
     console.print(
         "  Agents, skills, and the BMM workflow engine can be installed globally\n"
         "  so they load in [bold]every repo[/bold] you work from — not just this one.\n"
@@ -531,7 +531,7 @@ def step_install_global() -> None:
 # ── Step 2b: GitHub token (optional, for code grounding) ─────────────────────────
 
 def step_github() -> dict[str, str]:
-    _section("Step 2b — GitHub  (optional)")
+    _section("Step 3 — GitHub  (optional)")
     _info("Lets agents verify real code contracts before writing Technical Notes.")
     _info("A read-only token with 'Contents' access to the repos you build against is enough.")
     _info("Create one at https://github.com/settings/tokens — or leave blank to skip.")
@@ -550,7 +550,7 @@ def step_github() -> dict[str, str]:
 def step_memory_sync() -> None:
     import re as _re
 
-    _section("Step 6b — Live Memory  (optional)")
+    _section("Step 9 — Live Memory  (optional)")
     console.print(
         "  Keep your journey 'memory' (docs/user-journeys/) in step with Jira/Confluence.\n"
         "  Enabling this uncomments the weekly schedule in the memory-sync GitHub Action,\n"
@@ -588,7 +588,7 @@ def step_memory_sync() -> None:
 def step_migration(atlassian: dict[str, str]) -> None:
     from tools.setup.migration_runner import run_migration
 
-    _section("Step 8 — Confluence Migration  (optional)")
+    _section("Step 10 — Confluence Migration  (optional)")
     console.print(
         "  Import your existing Confluence docs into this repo's knowledge base.\n"
         "  The migration pipeline runs in stages with review gates between each step.\n"
