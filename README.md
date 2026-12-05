@@ -1,6 +1,103 @@
-# PM-OS Repository
+<div align="center">
 
-A structured workspace for product teams — documentation, user journeys, PRDs, specs, experiments, and AI-assisted PM tooling. Built on [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) for publishing and the [BMAD Method](https://github.com/bmad-method/BMAD-METHOD) for AI-assisted product workflows.
+<img src="assets/readme/hero.png" alt="PM-OS: product management with AI agents" width="100%">
+
+<br>
+
+![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Claude Code](https://img.shields.io/badge/Claude%20Code-ready-8A2BE2)
+![Cursor](https://img.shields.io/badge/Cursor-ready-black)
+![MkDocs Material](https://img.shields.io/badge/docs-MkDocs%20Material-ff2d78)
+![Jira + Confluence](https://img.shields.io/badge/Jira%20%2B%20Confluence-integrated-0052CC)
+![License](https://img.shields.io/badge/license-GPL--3.0-blue)
+
+**A workspace where product knowledge is versioned, agents read it first, and a single command takes an idea to dev-ready stories.**
+
+[What you get](#-what-you-get) · [The pipeline](#-the-concept-to-story-pipeline) · [The agents](#-the-agents) · [The docs site](#-the-knowledge-base) · [Quick start](#quick-start--pm-os-wizard) · [Tools](#tools)
+
+</div>
+
+---
+
+## ✨ What you get
+
+| | |
+|---|---|
+| 🧠 **A knowledge base agents trust** | `docs/` is a MkDocs Material site of PRDs, specs, research and user journeys. It is the agents' *memory*: they read it first, then fetch live Jira and Confluence state only when they need it. |
+| 🔁 **A concept-to-story pipeline** | One command runs brief, research, PRD with UX journeys, architecture and Gherkin stories. Four phases, four gates, and a handoff file at each phase boundary. |
+| 🤖 **Seven agent personas and eight skills** | Tool-neutral files in `.agent/`. Claude Code and Cursor both load them, and one setup step installs them globally. |
+| ✅ **Output contracts** | A phase cannot reach its gate until its document has the required sections. A PRD needs success metrics and embedded UX journeys. Architecture needs at least three recorded decisions. |
+| 🧰 **Real tooling around it** | A guided setup wizard, a Confluence-to-Markdown migrator, Jira sprint and release reporting, a memory-drift detector, and a scheduler for Claude-powered workers. |
+| 🛡️ **A leak guard** | `tools/leak-scan.sh` runs as a pre-commit hook and blocks organisation-specific content from reaching a public repo. |
+
+## 🔁 The concept-to-story pipeline
+
+<img src="assets/readme/pipeline.png" alt="Four phases from context discovery to backlog, with three review gates between them" width="100%">
+
+Start it from Claude Code:
+
+```
+Use @~/.claude/agents/pm.md → [RW] Run PM Execution Workflow
+```
+
+- **Optimus Prime** (the PM agent) runs the whole thing and **embodies the other agents in turn**, announcing each switch.
+- The first two gates are **party-mode** discussions with a declared agenda and typed outcomes. The third is automatic, with party mode optional, and the last is fully automated. You confirm each outcome before the pipeline moves on.
+- A `no-go` stops the run and writes a decision log. An `amend`, `open-items` or `gaps-found` sends the run back to the **specific step that was flagged**, not to the start of the phase.
+- Runs resume. If handoff files already exist, the pipeline continues from where it stopped.
+
+**What each phase must produce** before its gate opens:
+
+| Phase | Document | Required sections |
+|---|---|---|
+| 01 | Product brief | Problem Statement, Target User, Success Metrics, Scope, Out of Scope |
+| 01 | Research findings | Executive Summary, Competitive Landscape, Market Lens, Opportunity Assessment, Recommendations (at least 3) |
+| 02 | PRD | Problem & Opportunity, Objective, Success Metrics (at least 2), Functional Requirements, Non-Functional Requirements, User Journeys, Out of Scope |
+| 03 | Architecture decisions | Context Summary, Data Model, API Contracts, Key Decisions (at least 3), Open Technical Risks |
+| 04 | Story intent | Per feature: user story, acceptance criteria, PRD section reference |
+
+## 🤖 The agents
+
+<img src="assets/readme/agents.png" alt="The seven agents: Optimus Prime, Bumblebee, Arcee, Wheeljack, Ironhide, Ratchet and Red Alert" width="100%">
+
+Each agent is a plain Markdown file with an activation sequence and a menu, so you can read one in a minute and change it in five. When you invoke an agent it loads `tools/bmm/config.yaml`, greets you by name, and shows its menu. This is the menu defined for Optimus Prime in [`.agent/agents/pm.md`](.agent/agents/pm.md):
+
+```text
+[MH] Redisplay Menu Help
+[CH] Chat with the Agent about anything
+[RW] Run PM Execution Workflow     full concept-to-story pipeline
+[CP] Create PRD                    with Confluence context and output-contract validation
+[PB] Create Product Brief          problem, target user, success metrics, scope
+[VP] Validate PRD                  12 steps: density, traceability, measurability, domain compliance, completeness
+[EP] Edit PRD                      update an existing PRD
+[IR] Implementation Readiness      PRD <-> architecture traceability and epic coverage
+[CC] Course Correction             decide how to proceed if a major change appears mid-implementation
+[PM] Start Party Mode              multi-agent discussion for gates, alignment and brainstorming
+[DA] Dismiss Agent
+```
+
+Or skip the menu and use a slash command: `/create-product-brief`, `/market-research`, `/create-prd`, `/ux-journeys`, `/create-architecture`, `/confluence-user-stories`, `/user-stories` and `/memory-sync`. Need a quick change instead of the full pipeline? Ask the PM agent for a **quick spec**.
+
+## 📚 The knowledge base
+
+`mkdocs serve` turns `docs/` into a searchable site with light and dark themes, sections for PRDs, specs, research, experiments, user journeys and the product log, and Mermaid diagrams with a zoom lightbox.
+
+<table>
+<tr>
+<td width="50%"><img src="assets/readme/docs-site-light.png" alt="The docs site home page in light mode"><br><sub><b>Light.</b> The knowledge-base home page.</sub></td>
+<td width="50%"><img src="assets/readme/docs-site-dark.png" alt="The docs site home page in dark mode"><br><sub><b>Dark.</b> It follows your OS preference.</sub></td>
+</tr>
+</table>
+
+**User journeys are the primary memory.** Each journey carries a small block of frontmatter that links it to live work, so an agent can read the curated story first and then ask Jira or Confluence what has changed:
+
+```yaml
+live_refs:
+  jira_epics: [PROJ-123]
+  jira_labels: [checkout]
+  confluence_pages: [123456789]
+```
+
+The `memory-sync` tool compares those links with Jira and Confluence on a schedule and flags journeys that have drifted.
 
 ---
 
@@ -172,3 +269,10 @@ When adding a new top-level directory under `docs/`, update the `nav` in `mkdocs
 | `GITHUB_TOKEN` *(optional)* | Code grounding — agents verify real contracts before writing Technical Notes |
 
 All are stored in `.env` (gitignored). For the scheduled **memory-sync** GitHub Action, add `ATLASSIAN_EMAIL` and `ATLASSIAN_API_TOKEN` as repo secrets (Settings → Secrets → Actions).
+
+
+---
+
+## License
+
+[GNU General Public License v3.0](LICENSE)
