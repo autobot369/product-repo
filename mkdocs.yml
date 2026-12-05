@@ -75,6 +75,9 @@ markdown_extensions:
   - tables
   - attr_list                  # Add CSS classes to elements
   - md_in_html                 # Markdown inside HTML blocks
+  - pymdownx.emoji:            # :octicons-...: and :material-...: icons (home page cards)
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - toc:
       permalink: true          # Anchor links on every heading
 
